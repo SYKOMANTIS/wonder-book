@@ -692,7 +692,7 @@ async function exportPNG(){
       g.drawImage(im,ix,iy,iw,ih);g.filter='none';
     }else{
       const body=el.querySelector('.body'),tx=el.querySelector('.tx'),bs=getComputedStyle(body),ts=getComputedStyle(tx);
-      const nm=bs.backgroundImage.match(/tex\/[\w-]+\.webp/);if(nm&&IM[nm[0]]){g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=5;g.shadowOffsetY=2;g.drawImage(IM[nm[0]],-w/2,-h/2,w,h);g.shadowColor='transparent'}
+      const nm=p.kind==='notes'&&[{script:'tex/note-card.webp',journal:'tex/note-card.webp',notebook:'tex/note-torn.webp',atlas:'tex/scrap-blue.webp'}[st]];if(nm&&nm[0]&&IM[nm[0]]){g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=5;g.shadowOffsetY=2;g.drawImage(IM[nm[0]],-w/2,-h/2,w,h);g.shadowColor='transparent'}
       if(bs.backgroundColor!=='rgba(0, 0, 0, 0)'){g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=5;g.shadowOffsetY=2;g.fillStyle=bs.backgroundColor;g.fillRect(-w/2,-h/2,w,h);g.shadowColor='transparent'}
       const fs=parseFloat(ts.fontSize)*k,lh=(parseFloat(ts.lineHeight)||parseFloat(ts.fontSize)*1.2)*k,pad=parseFloat(bs.paddingLeft)*k;
       g.font=`${ts.fontStyle} ${ts.fontWeight} ${fs}px ${ts.fontFamily}`;g.fillStyle=ts.color;g.textBaseline='top';

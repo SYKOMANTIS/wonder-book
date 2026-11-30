@@ -1,5 +1,5 @@
 {
- "version": "588fa6068785",
+ "version": "86b978d6b0f1",
  "built": "2026-11-30 19:18 UTC",
  "files": {
   "fonts.css": "edd44393e81763474dd1f9f97b687a7e2df21d08ba9019839fc609f311e29aec",
@@ -26,7 +26,7 @@
   "fonts/dc7c23a20218.woff2": "18c8e32ea1e572327d72c79493e5358187743f76c0ecbc58e0d3a51c57487741",
   "fonts/df899b7552f8.woff2": "af7cf6d2b897ec453acdcdacde4e9bcc8410718af5914de865b453e09f10eebc",
   "fonts/fa1a1a833ebe.woff2": "a8c4bd7cd7073180e740d2d83a616b5cb0845579b73207eeafeae8532e70c901",
-  "index.html": "da68bfd171a3b88b09d55649926b2e61321dfe3949e4619dc022876f0b993193",
+  "index.html": "c92ff375d9ff47e980670d770a59f8fa9b304a2a7cc650fda1608cd0f50d4361",
   "tex/desk.jpg": "2c2b498d8b81a5bae406b043bc25c42072bcf8c8f058cdde1059db2c6737e7e4",
   "tex/eph-clip.webp": "9f6a307cbf3a20d18f0458048484f577fa5cb2598ac056dea9d65750798a860c",
   "tex/eph-feather.webp": "fcc77cd613cfb3f125f7180aeb205a2e0b9f7d8c8374537171ced8324dbeae9f",
