@@ -1,6 +1,6 @@
 {
- "version": "7c1e0474421e",
- "built": "2026-11-30 19:10 UTC",
+ "version": "588fa6068785",
+ "built": "2026-11-30 19:18 UTC",
  "files": {
   "fonts.css": "edd44393e81763474dd1f9f97b687a7e2df21d08ba9019839fc609f311e29aec",
   "fonts/0652b7dc83cb.woff2": "68fd4b247dde89984ee835d99953d235e4927be2b1b732ad81173b519869cee8",
@@ -47,8 +47,8 @@
   "tex/paper-journal-r.jpg": "7fbd3fd65e8423567f6f644f679a261ab1a410371cac75eaf09e86bc3529589a",
   "tex/paper-notebook-l.jpg": "062b2d73ca15500c7f5a8102ee7064ddd1ec7d1bf0a484b4f2b194171103ed1f",
   "tex/paper-notebook-r.jpg": "0be2226e9772255ce3e529821b7bdf972377cf3be84fb4b8c2fc297f95df5aaa",
-  "tex/paper-script-l.jpg": "dd17c9383a85ba7f20a12336b75e1153aeabcf82e23e6d261b31f61a42bb8043",
-  "tex/paper-script-r.jpg": "7b2ef55a90268fcf410494c28bb5c32a51bc2cd20fac07ed15c1037b7beba891",
+  "tex/paper-script-l.jpg": "5f5ac5bdbf9be666eaae707a6b2255f35cd12945eb1a6e19a5c2794885c4e308",
+  "tex/paper-script-r.jpg": "8305062ee4248b7e495897e59760d0e13b1cec899eafc5a0e7388cb1c65fd5dc",
   "tex/paper-xerox-l.jpg": "4d79222c533eb7bee5f9e3bfb11892545e38179c8c46cafa76947be433113e4e",
   "tex/paper-xerox-r.jpg": "3bb9de5b2cee4db7a3c7834ef6ee4d20fbd2d4832631d1e09febc99e44f764c2",
   "tex/paper-zine-l.jpg": "ee82b81c93bd0a2fd9a1636b68c92605c241d5549ff8c9cc65d61ce078aa1ce8",
