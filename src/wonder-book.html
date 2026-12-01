@@ -514,6 +514,15 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .st-sleeve .pg.r,.st-sleeve .pgbg.r{--tex:url(tex/paper-sleeve-r.jpg)}
 .st-spiral .pg.l,.st-spiral.pp,.st-spiral.sw,.st-spiral .pgbg.l{--tex:url(tex/paper-spiral-l.jpg)}
 .st-spiral .pg.r,.st-spiral .pgbg.r{--tex:url(tex/paper-spiral-r.jpg)}
+.decor{position:absolute;inset:0;pointer-events:none}
+.dec{position:absolute;transform:rotate(var(--r,0deg));display:grid;place-items:center;animation:decin .6s cubic-bezier(.2,.8,.2,1) both;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}
+.dec>img:not(.pimg):not(.pfind){max-width:100%;max-height:100%;object-fit:contain}
+.dec.card{background:#f6f5f1 url(tex/cv-sheet-white.webp) center/100% 100%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.22))}
+.dec.card.blue{background:#2f6f9e}
+@keyframes decin{from{opacity:0;transform:translateY(14px) rotate(var(--r,0deg))}}
+.shelfwrap.zoom .decor{opacity:0;transition:opacity .25s}
+@media(max-width:1180px){.decor{display:none}}
+@media (prefers-reduced-motion:reduce){.dec{animation:none}}
 </style>
 
 <header class="bar band"><div class="in">
@@ -659,8 +668,9 @@ const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
 const dots=ts=>{const d=new Date(ts||Date.now()),p=n=>String(n).padStart(2,'0');return `${p(d.getDate())}.${p(d.getMonth()+1)}.${d.getFullYear()}`};
 function coverOf(t,num){
   const n2=String(num).padStart(2,'0');
-  if(!t)return `<span class="cov k-spiral"><span class="front"><i class="cimg" style="background-image:url(tex/cover-spiral.webp)"></i></span></span>`;
-  const st=styleOf(t),cv=t.cv||{},kind=COVERS[cv.kind]?cv.kind:'spiral',T=cv.title===false?'':esc(t.title),sh=esc(shelf(t.shelf).n),date=dots(t.created);
+  const dk=CK[(Math.max(1,num)-1)%CK.length];
+  if(!t)return dk==='folder'?`<span class="cov k-folder"><span class="front"><i class="fb" style="background:#fff"></i><i class="ft"></i>${Array.from({length:6},(_,k)=>`<span class="ctab" style="top:${5.5+k*14.6}%">JOURNAL 0${k+1}</span>`).join('')}</span></span>`:`<span class="cov k-${dk}"><span class="front"><i class="cimg" style="background-image:url(${COVERS[dk][1]})"></i></span></span>`;
+  const st=styleOf(t),cv=t.cv||{},kind=COVERS[cv.kind]?cv.kind:dk,T=cv.title===false?'':esc(t.title),sh=esc(shelf(t.shelf).n),date=dots(t.created);
   const pid=cv.photo||t.images?.[0]?.id,photo=c=>pid?`<img class="${c}" src="${esc(src(pid))}" alt="">`:'';
   const openQ=(t.questions||[]).filter(q=>!q.done).length;let body='';
   if(kind==='folder'){
@@ -683,22 +693,40 @@ function coverOf(t,num){
   }
   return `<span class="cov k-${kind}"><span class="inside st-${st} pp"></span><span class="front">${body}</span></span>`;
 }
-function cardsFor(t){
-  const imgs=[];const seen=new Set();(t?.images||[]).forEach(m=>{if(!seen.has(m.id)&&imgs.length<4){seen.add(m.id);imgs.push(m.id)}});
-  const h=hash(t?t.id:'blank');
-  return `<div class="cards">${[0,1,2,3].map(i=>{const f=FINDS[(h+i*3)%FINDS.length],blue=(h+i)%4===0&&!imgs[i];
-    return `<span class="pcard ${blue?'blue':''}" style="--r:${((h>>i)%5-2)*.7}deg">${imgs[i]?`<img class="pimg ${i===3?'bw':''}" src="${esc(src(imgs[i]))}" alt="">`:`<img class="pfind ${blue?'inv':''}" src="tex/${f}.webp" alt="">`}<i class="ptape" style="--tr:${((h>>(i+2))%7-3)}deg"></i></span>`}).join('')}</div>`;
+// free arrangements of taped finds around the cover: [x from centre, y, width, height, tilt, kind]
+// kinds: b = bare find, c = white card, u = blue card with a silhouette, p = photo card, w = wide (boarding pass), s = small (stamp, ticket)
+const LAYS=[
+ [[-545,18,150,235,-5,'b'],[-372,66,150,200,3,'c'],[-196,26,118,172,6,'b'],[-520,298,132,172,4,'u'],[-356,316,232,108,-3,'w'],[-176,236,96,118,-8,'s'],[326,372,96,128,7,'b']],
+ [[-536,44,158,208,2,'c'],[-342,14,132,226,-7,'b'],[-186,74,104,132,5,'s'],[-540,302,224,104,3,'w'],[-282,276,150,200,-3,'u'],[328,52,92,116,-6,'s']],
+ [[-500,22,206,282,-3,'b'],[-262,48,142,188,4,'c'],[-262,272,142,188,-2,'p'],[-496,348,150,112,6,'s'],[322,318,112,176,5,'b']],
+ [[-548,58,132,176,-4,'p'],[-398,26,132,176,3,'c'],[-248,68,132,176,-2,'u'],[-536,282,172,236,5,'b'],[-336,306,232,106,-4,'w'],[330,36,94,120,8,'s']],
+ [[-470,14,128,196,7,'b'],[-560,180,150,200,-3,'c'],[-318,120,170,230,2,'p'],[-150,40,96,120,-9,'s'],[-520,410,230,104,2,'w'],[-190,330,110,160,-6,'b'],[324,200,100,150,4,'b']]];
+const BARE=['find-rose','find-eucalyptus','find-pansy','find-grass','find-fernleaf','eph-flower','eph-fern','eph-feather'],SMALL=['eph-stamp','eph-ticket'];
+function cardsFor(t,pos){
+  const h=hash(t?t.id:'blank'+pos),lay=LAYS[(t?h:pos)%LAYS.length],imgs=[];const seen=new Set();
+  (t?.images||[]).forEach(m=>{if(!m.cut&&!seen.has(m.id)&&imgs.length<3){seen.add(m.id);imgs.push(m.id)}});
+  let bi=h%BARE.length,si=h%SMALL.length,pi=0;
+  return `<div class="decor">${lay.map(([x,y,w,hh,r,k],i)=>{
+    const st=`left:calc(50% + ${x}px);top:${y}px;width:${w}px;height:${hh}px;--r:${r}deg;animation-delay:${i*70}ms`;
+    const useImg=(k==='p'||k==='c')&&imgs[pi];
+    if(useImg){const id=imgs[pi++];return `<span class="dec card" style="${st}"><img class="pimg ${k==='p'?'bw':''}" src="${esc(src(id))}" alt=""><i class="ptape" style="--tr:${(h>>i)%7-3}deg"></i></span>`}
+    if(k==='w')return `<span class="dec" style="${st}"><img src="tex/eph-pass.webp" alt=""></span>`;
+    if(k==='s')return `<span class="dec" style="${st}"><img src="tex/${SMALL[si++%SMALL.length]}.webp" alt=""></span>`;
+    const f=BARE[bi++%BARE.length];
+    if(k==='b')return `<span class="dec" style="${st}"><img src="tex/${f}.webp" alt=""></span>`;
+    return `<span class="dec card ${k==='u'?'blue':''}" style="${st}"><img class="pfind ${k==='u'?'inv':''}" src="tex/${f}.webp" alt=""><i class="ptape" style="--tr:${(h>>i)%7-3}deg"></i></span>`;
+  }).join('')}</div>`;
 }
 function contents(){
   const all=order(),W=S.canWrite,items=shelfItems();
   if(!items.some(t=>t.id===S.fid))S.fid=items[0]?.id||null;
   const fi=Math.max(0,items.findIndex(t=>t.id===S.fid)),f=items[fi],real=f&&S.topics[f.id]?S.topics[f.id]:null,sp=S.spark;
-  const tx=o=>o===0?170:o>0?170+o*390:o*390-250;
-  const books=items.map((t,i)=>{const o=i-fi,r=S.topics[t.id];return `<button class="book ${r?'':'blank'}" style="--tx:${tx(o)}px;--o:${o};--s:${o?.8:1};opacity:${Math.abs(o)>2?0:1};z-index:${10-Math.abs(o)}" data-act="${o?'focus':r?'open':'new'}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}" ${Math.abs(o)>2?'tabindex="-1"':''}>${coverOf(r||null,i+1)}</button>`}).join('');
-  const cv=real?.cv||{},kind=COVERS[cv.kind]?cv.kind:'spiral';
+  const tx=o=>o===0?130:o>0?170+o*400:o*400-360;
+  const books=items.map((t,i)=>{const o=i-fi,r=S.topics[t.id];return `<button class="book ${r?'':'blank'}" style="--tx:${tx(o)}px;--o:${o};--s:${o?.8:1};opacity:${Math.abs(o)>2?0:1};z-index:${10-Math.abs(o)}" data-act="${o?'focus':r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}" ${Math.abs(o)>2?'tabindex="-1"':''}>${coverOf(r||null,i+1)}</button>`}).join('');
+  const cv=real?.cv||{},kind=COVERS[cv.kind]?cv.kind:CK[fi%CK.length];
   const pick=(k,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k}" data-v="${v}">${l}</button>`;
   return `<div class="shelfwrap">
-    <div class="shelf" id="shelf">${f?cardsFor(real):''}${books}</div>
+    <div class="shelf" id="shelf">${f?cardsFor(real,fi):''}${books}</div>
     <div class="shelfmeta"><b>${real?esc(real.title):all.length?'A blank journal':'Your library'}</b><span>${real?`${plural(pageCount(real),'page')} — ${esc(STEPS[real.status||0][0])} — ${plural((real.questions||[]).filter(q=>!q.done).length,'open question')}`:all.length?'Click it to start something new':'Every journal is blank. Click one to start your first.'}</span></div>
     <div class="rbtns">
       <button class="rb arrow" data-act="step" data-d="-1" aria-label="Previous journal" ${fi>0?'':'disabled'}>${ico('left')}</button>
@@ -1288,7 +1316,7 @@ document.addEventListener('click',e=>{
   else if(a==='shelfdelyes'){const tid=S.fid;delete S.topics[tid];S.confirmDel=false;S.fid=null;render();S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
   else if(a==='cv'&&S.topics[S.fid]){const f=S.topics[S.fid];save(f.id,{cv:{...(f.cv||{}),[el.dataset.k]:el.dataset.v}})}
   else if(a==='cvstyle'&&S.topics[S.fid]){save(S.fid,{style:el.dataset.v,paper:''})}
-  else if(a==='new'){S.modal=true;render();setTimeout(()=>$('#n-title')?.focus(),30)}
+  else if(a==='new'){if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.modal=true;render();setTimeout(()=>$('#n-title')?.focus(),30)}
   else if(a==='spark')spark();
   else if(a==='sparkx'){S.spark=null;render()}
   else if(a==='delcancel'){S.confirmDel=false;render()}
