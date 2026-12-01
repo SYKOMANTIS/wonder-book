@@ -1240,7 +1240,7 @@ function page(){
   return `<div class="ed st-${st}">
    <div class="edtop"><button class="tb" data-act="nav" data-v="contents">← Library</button><input class="edtitle" id="f-title" data-field="title" value="${esc(t.title)}" aria-label="Journal title" ${W?'':'disabled'}><span class="sp"></span>
      ${W?`<button class="tb" data-act="undo" ${U?'':'disabled'}>Undo</button><button class="tb" data-act="redo" ${R?'':'disabled'}>Redo</button><span class="vr"></span>`:''}
-     <button class="ib" data-act="zoom" data-d="-1" aria-label="Zoom out">−</button><button class="tb" data-act="zoom" data-d="0" title="Fit to window">${Math.round(S.zoom*100)}%</button><button class="ib" data-act="zoom" data-d="1" aria-label="Zoom in">+</button><span class="vr"></span><button class="tb" data-act="export">Save as image</button></div>
+     <button class="ib" data-act="zoom" data-d="-1" aria-label="Zoom out">−</button><button class="tb" data-act="zoom" data-d="0" title="Fit to window">${Math.round(S.zoom*100)}%</button><button class="ib" data-act="zoom" data-d="1" aria-label="Zoom in">+</button><span class="vr"></span>${W?`<button class="tb" data-act="covedit" data-id="${esc(t.id)}">Edit cover</button>`:''}<button class="tb" data-act="export">Save as image</button></div>
    ${W?`<div class="edctx">${ctxBar(t)}</div>`:''}
    <div class="edbody">
     ${W?`<nav class="rail">${RAIL.map(([k,l])=>`<button data-act="tab" data-v="${k}" aria-pressed="${S.tab===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${RICON[k]}</svg>${l}</button>`).join('')}</nav><aside class="panel" id="panel">${panel(t,st)}</aside>`:''}
