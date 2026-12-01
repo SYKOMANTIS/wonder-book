@@ -1312,15 +1312,19 @@ function modal(){
   else body=`<input class="wzin" id="wz-in" value="${esc(z[key]||'')}" placeholder="${esc(ph)}" autocomplete="off" ${key==='title'?'required':''}>`;
   const fresh=z.fresh!==false;z.fresh=false;
   return `<div class="wz ${fresh?'in':''}"><form data-act="wz" class="wzf ${key==='cover'?'wide':''}">
-    <div class="wzn">[${n}/${tot}] new journal</div>
+    <div class="wzn">[${n}/${tot}] ${z.for?'set up this journal':'new journal'}</div>
     <h2 class="wzq">${q}</h2>
     ${body}
     <div class="wzb"><button type="button" class="lnk" data-act="closemodal2">Cancel</button><span class="sp" style="flex:1"></span>${z.step?'<button type="button" class="btn" data-act="wzback">Back</button>':''}${key!=='title'&&key!=='help'?'<button type="button" class="lnk" data-act="wzskip">Skip the rest</button>':''}<button class="btn dark">${key==='help'?'Start the journal':'Next'}</button></div>
   </form></div>`;
 }
+const untouched=t=>!t.setup&&!KINDS.some(k=>(t[k]||[]).some(p=>!p.auto&&!p.tpl))&&!(t.questions||[]).some(q=>q.a)&&!(t.links||[]).length;
 function wzCreate(){
+  if(S.wz.for&&S.topics[S.wz.for]){const z=S.wz,id=z.for,t=S.topics[id];S.modal=false;
+    save(id,{title:z.title||t.title,shelf:z.shelf||t.shelf,blurb:z.about||t.blurb||'',cv:{...(z.cv||{}),kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''},setup:true},'Set up');
+    (async()=>{go('page',id);if(z.sleuth&&S.sample){S.tab='magpie';await magResearch(id,z.title||t.title,true)}else if(!pagePieces(S.topics[id]).length)designPage(id,false);if(z.pack&&AI.key)makeStickers(id)})();return}
   const z=S.wz;S.modal=false;
-  createTopic(z.title,z.shelf||'other','',z.about||'',{cv:{...(z.cv||{}),kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''}}).then(async id=>{
+  createTopic(z.title,z.shelf||'other','',z.about||'',{cv:{...(z.cv||{}),kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''},setup:true}).then(async id=>{
     go('page',id);
     if(z.sleuth&&S.sample){S.tab='magpie';await magResearch(id,z.title,true)}else designPage(id,false);
     if(z.pack&&AI.key)makeStickers(id);
@@ -1735,6 +1739,8 @@ document.addEventListener('click',e=>{
   if(a==='handopen'){handOpen();return}
   if(a==='closemodal'){if(e.target===el){S.modal=false;render()}return}
   if(a==='nav')go(el.dataset.v);
+  else if(a==='open'&&S.view==='contents'&&S.canWrite&&S.topics[id]&&untouched(S.topics[id])){if(swiped)return;const t0=S.topics[id],ix=order().findIndex(x=>x.id===id),kd=COVERS[t0.cv?.kind]?t0.cv.kind:CK[ix%CK.length];
+    S.ncv=CK.indexOf(kd);S.wz={step:0,for:id,title:t0.title,shelf:t0.shelf||'other',about:t0.blurb||'',sleuth:!!S.sample,pack:false,cv:{...(t0.cv||{}),kind:kd}};S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}
   else if(a==='open'){if(swiped)return;const bk=S.view==='contents'&&[...document.querySelectorAll('.book')].find(b=>b.dataset.id===id);
     if(bk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.fid=id;const wl=$('#wall')||$('#pair'),tr=wl&&wl.querySelector('.track,.lrow');if(tr){const sl=wl.scrollLeft,bb=bk.getBoundingClientRect();tr.style.transform=`translateX(${-sl}px)`;bk.style.transformOrigin=`${(innerWidth/2-bb.left)/bb.width*100}% 40%`}bk.classList.add('opening');bk.closest('.shelfwrap,.libr').classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;go('page',id);const ap=$('#app');ap.classList.add('enter');setTimeout(()=>ap.classList.remove('enter'),600)},860)}else go('page',id)}
   else if(a==='focus'){if(swiped)return;S.fid=id;S.confirmDel=false;render()}
