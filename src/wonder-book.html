@@ -685,7 +685,7 @@ body:has(.libr) .bar .in{max-width:calc(100vw - 96px)}
   <button class="logo" data-act="nav" data-v="contents">[scrappy]</button>
   <nav class="tabs"><button data-act="nav" data-v="contents" id="nv-contents">Library</button><button data-act="nav" data-v="log" id="nv-log">Logbook</button></nav>
   <span class="sp"></span>
-  <span id="mode" style="font-size:12px;color:var(--dim)"></span><span id="ver" style="font-size:12px;color:var(--dim)"></span>
+  <span id="mode" style="font-size:12px;color:var(--dim)"></span><span id="ver" style="font-size:12px;color:var(--dim)"></span><span id="upd" hidden style="font:400 10px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;background:#161617;color:#f1efea;padding:4px 9px;border-radius:99px">Update ready · close and reopen</span>
   <button class="btn" id="b-install" hidden>Install as desktop app</button>
   <button class="btn" data-act="spark" id="b-spark">Spark an idea</button>
   <button class="btn" data-act="settings" id="b-set" hidden>Settings</button>
@@ -1856,7 +1856,10 @@ setTimeout(()=>document.getElementById('splash')?.remove(),4800);
 
 /* ---------- boot ---------- */
 render();
-if(location.protocol==='app:')fetch('manifest.json').then(r=>r.json()).then(m=>{$('#ver').textContent='Version '+m.built}).catch(()=>{});
+if(location.protocol==='app:')fetch('manifest.json').then(r=>r.json()).then(m=>{$('#ver').textContent='Version '+m.built;
+  // While the app stays open, look for a newer published version every few minutes and say so.
+  const look=()=>fetch('https://raw.githubusercontent.com/SYKOMANTIS/wonder-book/main/app/manifest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(n=>{if(n.version&&n.version!==m.version){const u=$('#upd');u.hidden=false;u.title='Version '+n.built}}).catch(()=>{});
+  setTimeout(look,90000);setInterval(look,300000)}).catch(()=>{});
 buildTextures().catch(()=>{});
 (async()=>{
   const use=n=>window.claude?.use?Promise.resolve(window.claude.use(n)).catch(()=>null):Promise.resolve(null);
