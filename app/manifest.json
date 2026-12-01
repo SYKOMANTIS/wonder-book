@@ -1,6 +1,6 @@
 {
- "version": "26283af99d80",
- "built": "2026-12-01 01:17 UTC",
+ "version": "9dee84cadb9d",
+ "built": "2026-12-01 01:28 UTC",
  "files": {
   "fonts.css": "edd44393e81763474dd1f9f97b687a7e2df21d08ba9019839fc609f311e29aec",
   "fonts/0652b7dc83cb.woff2": "68fd4b247dde89984ee835d99953d235e4927be2b1b732ad81173b519869cee8",
@@ -26,7 +26,7 @@
   "fonts/dc7c23a20218.woff2": "18c8e32ea1e572327d72c79493e5358187743f76c0ecbc58e0d3a51c57487741",
   "fonts/df899b7552f8.woff2": "af7cf6d2b897ec453acdcdacde4e9bcc8410718af5914de865b453e09f10eebc",
   "fonts/fa1a1a833ebe.woff2": "a8c4bd7cd7073180e740d2d83a616b5cb0845579b73207eeafeae8532e70c901",
-  "index.html": "ac120a3c7e925ec9c1aa63f478b206bd99d6cb6143e513102b7a88a3c598486f",
+  "index.html": "ad846f6086ab67768ce7f753bc9bd0c073839997cc9d287cc2d178d67dee2bbd",
   "tex/cover-folder.webp": "37dee6607e6d62400ae3cac81562fd6910ccf0f1c4f50f1a395830864e50e6e4",
   "tex/cv-binder.webp": "0a9e5844ebf7e4474212ed7a12c186c907bef2471baed3311f804b7c17495095",
   "tex/cv-sheet-blue.webp": "a311109e96f75d5e2a49c995f98fd11b1622be94c5582da707ceaae3a4f85bee",
