@@ -566,7 +566,9 @@ main:has(.wall){padding-left:0;padding-right:0}
 .shelfwrap.zoom .wj:has(.opening){z-index:60}
 .covpanel.float{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:45;max-height:60vh;overflow:auto}
 .rbtns{margin-top:6px}
-.wz{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:#d2d3d6 radial-gradient(ellipse 120% 100% at 50% 30%,#dadbde 0%,#d0d1d4 60%,#c4c5c9 100%);overflow:auto;animation:appin .35s both}
+.wz{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:#d2d3d6 radial-gradient(ellipse 120% 100% at 50% 30%,#dadbde 0%,#d0d1d4 60%,#c4c5c9 100%);overflow:auto}
+.wz.in{animation:appin .35s both}
+body:has(.wz) .bar{visibility:hidden}
 .wzf{width:min(760px,100%);display:flex;flex-direction:column;gap:22px;color:#161617}
 .wzn{font:400 12px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5f6065}
 .wzq{font:500 clamp(34px,5vw,58px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.035em;margin:0}
@@ -642,6 +644,19 @@ main:has(.libr){padding-top:0;padding-bottom:0}
 .shelfwrap.zoom .pobj,.libr.zoom .pobj,.libr.zoom .cap,.libr.zoom .libhead,.libr.zoom .libnav,.libr.zoom .lj:not(:has(.opening)){opacity:0;transition:opacity .25s}
 .libr.zoom{animation:fadeout .25s .62s forwards}
 @media(max-width:760px){.pair{gap:24px}.lj,.pair .book{width:42vw}.pobj{display:none}}
+.wzf.wide{width:min(1240px,100%);gap:10px}
+.wzf.wide .wzq{font-size:30px;letter-spacing:-.02em}
+.cvbig{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:34px;align-items:center}
+.cvstage{display:flex;align-items:center;justify-content:center;gap:18px}
+.wz .cvbig .book{position:relative;left:auto;top:auto;margin:0;width:min(calc((100vh - 236px)*.754),46vw);transform:none!important;cursor:default;flex:none;filter:drop-shadow(0 22px 18px rgba(0,0,0,.28))}
+.cvctl{display:flex;flex-direction:column;gap:12px}
+.cvctl .cvname{text-align:left;font:400 12px 'Space Mono',monospace;letter-spacing:.08em;margin:0 0 4px}
+.crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crow>span{font:400 11px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#5f6065;width:100%}
+.wzo.sm{padding:6px 12px;font-size:12px;border-width:1px}
+.chint{font:400 12px/1.5 'Inter Tight',sans-serif;color:#5f6065;margin:6px 0 0}
+.wz .dot{border-color:rgba(0,0,0,.4)}.wz .dot.on{outline:2px solid #161617;outline-offset:2px}
+@media(max-width:820px){.cvbig{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <header class="bar band"><div class="in">
@@ -703,7 +718,9 @@ const UK=['images','notes','texts','stickers','shapes','style','paper','pcount']
 
 const S={topics:{},view:'contents',open:null,sel:null,pno:0,fid:null,multi:[],ncv:0,wz:{step:0},welcome:false,magBusy:'',magAns:null,packBusy:'',settings:false,setMsg:'',tab:'templates',zoom:1,undo:{},redo:{},clip:[],undoing:false,coverEdit:false,confirmPg:false,loaded:false,err:'',db:null,assets:null,sample:null,dl:null,canWrite:true,hole:{},holeBusy:false,holeAdded:{},editA:null,stream:{},askBusy:{},confirmDel:false,modal:false,spark:null,sparkBusy:false,uploading:0,lock:false,dirty:false};
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3600)}
-const shelfItems=()=>{const all=order();return [...all,...Array.from({length:S.canWrite?Math.max(1,5-all.length):0},(_,i)=>({id:'~blank'+i}))]};
+const SAMPLE=['Field notes','Paper archive','Flight plan','Clear thoughts','Open file','Easy going'];
+const shelfItems=()=>[...order(),...(S.canWrite?SAMPLE.map((n,k)=>({id:'~s'+k,sample:k})):[])];
+const sampleTopic=k=>({id:'~s'+k,title:SAMPLE[k],shelf:'other',created:Date.now(),blurb:'',images:[],questions:[],cv:{kind:CK[k]}});
 const order=()=>Object.values(S.topics).sort((a,b)=>(a.created||0)-(b.created||0));
 const styleOf=t=>STYLES[t.style]?t.style:shelf(t.shelf).st;
 
@@ -836,9 +853,9 @@ function contents(){
   const real=S.fid&&S.topics[S.fid]?S.topics[S.fid]:null,sp=S.spark,cv=real?.cv||{};
   const kindOf=(t,i)=>COVERS[t.cv?.kind]?t.cv.kind:CK[i%CK.length],kind=real?kindOf(real,all.findIndex(x=>x.id===real.id)):'';
   const pair=items.slice(S.wp*2,S.wp*2+2),lay=PAIRS[S.wp%PAIRS.length];
-  const books=pair.map((t,j)=>{const i=S.wp*2+j,r=S.topics[t.id];
-    return `<div class="lj"><button class="book ${r?'':'blank'}" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
-      <div class="cap"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank journal'}<small>${r?`${plural(pageCount(r),'page')} · ${esc(STEPS[r.status||0][0])} · ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
+  const books=pair.map((t,j)=>{const i=S.wp*2+j,r=S.topics[t.id],sm=r?null:sampleTopic(t.sample);
+    return `<div class="lj"><button class="book" data-act="${r?'open':'new'}" data-k="${r?'':t.sample}" data-id="${esc(t.id)}" aria-label="${esc((r||sm).title)}">${coverOf(r||sm,i+1)}</button>
+      <div class="cap"><b>No. ${String(i+1).padStart(2,'0')}</b>${esc((r||sm).title)}<small>${r?`${plural(pageCount(r),'page')} · ${esc(STEPS[r.status||0][0])} · ${new Date(r.created||Date.now()).getFullYear()}`:`${COVERS[CK[t.sample]][0]} · click to make it yours`}</small>
       ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb on">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`}).join('');
   const pick=(k2,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k2}" data-v="${v}">${l}</button>`;
   return `<div class="libr">
@@ -1204,11 +1221,20 @@ function logbook(){
    </section></div>`;
 }
 const MOODS=['soft and romantic','raw and archival','bold and graphic','cute and trashy','dark and moody','clean and minimal'];
-const WZ=[['title','What are you curious about?','e.g. The history of hats'],['cover','Pick a cover.',''],['about','What is it about, in a sentence?','How hats went from everyday to rare, and who made them'],['motifs','Name three things you picture.','cloche hats, hat pins, a milliner’s wooden block'],['mood','What’s the mood?',''],['shelf','Which shelf does it sit on?',''],['help','Want a hand getting started?','']];
+const WZ=[['title','What are you curious about?','e.g. The history of hats'],['cover','Design the cover.',''],['about','What is it about, in a sentence?','How hats went from everyday to rare, and who made them'],['motifs','Name three things you picture.','cloche hats, hat pins, a milliner’s wooden block'],['mood','What’s the mood?',''],['shelf','Which shelf does it sit on?',''],['help','Want a hand getting started?','']];
 function modal(){
   const z=S.wz,[key,q,ph]=WZ[z.step],n=String(z.step+1).padStart(2,'0'),tot=String(WZ.length).padStart(2,'0');
   let body='';
-  if(key==='cover')body=`<div class="cvpick"><button type="button" class="rb arrow" data-act="ncv" data-d="-1" aria-label="Previous cover">${ico('left')}</button><span class="book">${coverOf({id:'~new',title:z.title||'Your title',shelf:z.shelf||'other',created:Date.now(),cv:{kind:CK[S.ncv]}},order().length+1)}</span><button type="button" class="rb arrow" data-act="ncv" data-d="1" aria-label="Next cover">${ico('right')}</button></div><p class="cvname">${COVERS[CK[S.ncv]][0]} — ${S.ncv+1} of ${CK.length}</p>`;
+  if(key==='cover'){const c=z.cv||{kind:CK[S.ncv]},kd=CK[S.ncv],pk=(k2,v,cur,l)=>`<button type="button" class="wzo sm ${cur===v?'on':''}" data-act="wzcv" data-k="${k2}" data-v="${v}">${l}</button>`;
+    body=`<div class="cvbig"><div class="cvstage"><button type="button" class="rb arrow" data-act="ncv" data-d="-1" aria-label="Previous cover">${ico('left')}</button><span class="book">${coverOf({id:'~new',title:z.title||'Your title',shelf:z.shelf||'other',created:Date.now(),blurb:z.about||'',images:[],questions:[],cv:{...c,kind:kd}},order().length+1)}</span><button type="button" class="rb arrow" data-act="ncv" data-d="1" aria-label="Next cover">${ico('right')}</button></div>
+     <div class="cvctl"><p class="cvname">${COVERS[kd][0]} — ${S.ncv+1} of ${CK.length}</p>
+      ${kd==='folder'?`<div class="crow"><span>Board</span>${BOARDS.map(([col,l])=>`<button type="button" class="dot ${(c.board||'#ffffff')===col?'on':''}" style="background:${col==='#ffffff'?'#d8d6d0':col};width:26px;height:26px" data-act="wzcv" data-k="board" data-v="${col}" title="${l}" aria-label="${l}"></button>`).join('')}</div>
+      <div class="crow"><span>Sheet</span>${Object.entries(BASES).map(([k2,[l]])=>pk('base',k2,c.base||'stars',l)).join('')}</div>
+      <div class="crow"><span>Top paper</span>${Object.entries(SHEETS).map(([k2,[l]])=>pk('sheet',k2,c.sheet||'blue',l)).join('')}</div>
+      <div class="crow"><span>Held by</span>${Object.entries(CLIPS).map(([k2,[l]])=>pk('clip',k2,c.clip||'both',l)).join('')}</div>`:''}
+      <div class="crow"><span>Photo</span>${S.assets?`<label class="wzo sm" style="cursor:pointer">${c.photo?'Change the photo':'Add a photo'}<input type="file" accept="image/*" data-act="wzphoto" hidden></label>`:''}${c.photo?pk('photo','','x','Remove it'):''}</div>
+      <div class="crow"><span>Title</span>${pk('title','',c.title===false?'x':'','Shown')}${pk('title','off',c.title===false?'off':'','Hidden')}</div>
+      <p class="chint">Use the arrows to try each style. You can change all of this later.</p></div></div>`}
   else if(key==='mood')body=`<div class="wzopts">${MOODS.map(m=>`<button type="button" class="wzo ${z.mood===m?'on':''}" data-act="wzpick" data-k="mood" data-v="${m}">${m}</button>`).join('')}</div>`;
   else if(key==='shelf')body=`<div class="wzopts">${SHELVES.map(s=>`<button type="button" class="wzo ${z.shelf===s.k?'on':''}" data-act="wzpick" data-k="shelf" data-v="${s.k}">${esc(s.n)}</button>`).join('')}</div>`;
   else if(key==='help')body=`<div class="wzopts col">
@@ -1216,7 +1242,8 @@ function modal(){
       <label class="wzc"><input type="checkbox" id="wz-pack" ${z.pack?'checked':''} ${AI.key?'':'disabled'}><span><b>Make a sticker pack</b>${AI.key?'Eight stickers, stamps and scraps made for this subject. Charged to your OpenAI key.':DESK?'Needs an OpenAI key. Add one in Settings first.':'Works in the desktop app.'}</span></label>
     </div>`;
   else body=`<input class="wzin" id="wz-in" value="${esc(z[key]||'')}" placeholder="${esc(ph)}" autocomplete="off" ${key==='title'?'required':''}>`;
-  return `<div class="wz"><form data-act="wz" class="wzf">
+  const fresh=z.fresh!==false;z.fresh=false;
+  return `<div class="wz ${fresh?'in':''}"><form data-act="wz" class="wzf ${key==='cover'?'wide':''}">
     <div class="wzn">[${n}/${tot}] new journal</div>
     <h2 class="wzq">${q}</h2>
     ${body}
@@ -1225,7 +1252,7 @@ function modal(){
 }
 function wzCreate(){
   const z=S.wz;S.modal=false;
-  createTopic(z.title,z.shelf||'other','',z.about||'',{cv:{kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''}}).then(async id=>{
+  createTopic(z.title,z.shelf||'other','',z.about||'',{cv:{...(z.cv||{}),kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''}}).then(async id=>{
     go('page',id);
     if(z.sleuth&&S.sample){S.tab='magpie';await magResearch(id,z.title,true)}else designPage(id,false);
     if(z.pack&&AI.key)makeStickers(id);
@@ -1621,7 +1648,8 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el||drag)return;
   const a=el.dataset.act,id=el.dataset.id,t=S.topics[S.open];
   if(el.tagName==='INPUT'||el.tagName==='FORM'||el.tagName==='SELECT')return;
-  if(a==='ncv'){S.ncv=(S.ncv+(+el.dataset.d)+CK.length)%CK.length;render();return}
+  if(a==='ncv'){S.ncv=(S.ncv+(+el.dataset.d)+CK.length)%CK.length;S.wz.cv={...(S.wz.cv||{}),kind:CK[S.ncv]};render();return}
+  if(a==='wzcv'){const k2=el.dataset.k,v=el.dataset.v;S.wz.cv={...(S.wz.cv||{}),[k2]:k2==='title'?(v==='off'?false:true):v};render();return}
   if(a==='settings'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30);return}
   if(a==='closeset'){if(e.target===el){S.settings=false;render()}return}
   if(a==='delkey'){setKey('');localKit?.db.meta.set('openai','');S.setMsg='Key removed.';render();return}
@@ -1629,7 +1657,7 @@ document.addEventListener('click',e=>{
   if(a==='wzback'){const i2=$('#wz-in');if(i2)S.wz[WZ[S.wz.step][0]]=i2.value.trim();S.wz.step=Math.max(0,S.wz.step-1);render();setTimeout(()=>$('#wz-in')?.focus(),30);return}
   if(a==='wzpick'){S.wz[el.dataset.k]=el.dataset.v;S.wz.step++;render();setTimeout(()=>$('#wz-in')?.focus(),30);return}
   if(a==='wzskip'){const i2=$('#wz-in');if(i2)S.wz[WZ[S.wz.step][0]]=i2.value.trim();wzCreate();return}
-  if(a==='wel'){S.welcome=false;localKit?.db.meta.set('welcomed',1);const v=el.dataset.v;render();if(v==='key'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30)}else if(v==='hand')handOpen();else if(v==='new'){S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false};S.ncv=0;S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}return}
+  if(a==='wel'){S.welcome=false;localKit?.db.meta.set('welcomed',1);const v=el.dataset.v;render();if(v==='key'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30)}else if(v==='hand')handOpen();else if(v==='new'){S.ncv=0;S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false,cv:{kind:CK[0]}};S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}return}
   if(a==='handopen'){handOpen();return}
   if(a==='closemodal'){if(e.target===el){S.modal=false;render()}return}
   if(a==='nav')go(el.dataset.v);
@@ -1644,7 +1672,10 @@ document.addEventListener('click',e=>{
   else if(a==='shelfdelyes'){const tid=S.fid;delete S.topics[tid];S.confirmDel=false;S.fid=null;render();S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
   else if(a==='cv'&&S.topics[S.fid]){const f=S.topics[S.fid];save(f.id,{cv:{...(f.cv||{}),[el.dataset.k]:el.dataset.v}})}
   else if(a==='cvstyle'&&S.topics[S.fid]){save(S.fid,{style:el.dataset.v,paper:''})}
-  else if(a==='new'){if(swiped)return;if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false};S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}
+  else if(a==='new'){if(swiped)return;const fromBook=el.classList.contains('book')&&el.dataset.k!=='';S.ncv=fromBook?+el.dataset.k:order().length%CK.length;
+    S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false,cv:{kind:CK[S.ncv]}};
+    const start=()=>{S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)};
+    if(fromBook&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('opening');el.closest('.libr')?.classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;start()},620)}else start()}
   else if(a==='spark')spark();
   else if(a==='sparkx'){S.spark=null;render()}
   else if(a==='delcancel'){S.confirmDel=false;render()}
@@ -1698,7 +1729,7 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(!$('#cutm').hidden){$('#cutm').hidden=true;return}if(!$('#handm').hidden){$('#handm').hidden=true;return}if(S.settings){S.settings=false;render();return}if(S.modal){S.modal=false;render();return}if(S.welcome){S.welcome=false;render();return}if(sels().length){setSel([]);render()}return}
-  if(S.modal&&WZ[S.wz.step][0]==='cover'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){S.ncv=(S.ncv+(e.key==='ArrowRight'?1:-1)+CK.length)%CK.length;render();return}
+  if(S.modal&&WZ[S.wz.step][0]==='cover'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){S.ncv=(S.ncv+(e.key==='ArrowRight'?1:-1)+CK.length)%CK.length;S.wz.cv={...(S.wz.cv||{}),kind:CK[S.ncv]};render();return}
   if(e.key==='Enter'&&e.target.id==='f-title'){e.preventDefault();e.target.blur();return}
   if(S.view==='contents'&&!S.modal&&!S.settings&&!S.welcome&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){S.wp=(S.wp||0)+(e.key==='ArrowRight'?1:-1);render();return}
   if(e.target.closest('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]')||S.view!=='page'||!S.canWrite||!$('#cutm').hidden)return;
@@ -1736,6 +1767,7 @@ document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pk==='op')
 document.addEventListener('change',e=>{
   const el=e.target,t=S.topics[S.open];
   if(el.dataset.act==='upload'){upload([...el.files]);el.value='';return}
+  if(el.dataset.act==='wzphoto'){const file=el.files[0];el.value='';if(file&&S.assets)(async()=>{try{const r=await S.assets.upload(await shrink(file));if(localKit&&String(r.id).startsWith('local-'))await localKit.assets.load(r.id);S.wz.cv={...(S.wz.cv||{}),photo:r.id};render()}catch(e){toast('Couldn’t use that image.')}})();return}
   if(el.dataset.act==='paper'){setPaper(el.files[0]);el.value='';return}
   if(el.dataset.act==='slotfile'){const f=el.files[0];el.value='';if(S.sel)fillSlotFile(S.sel,f);return}
   if(el.dataset.act==='coverup'){const f=S.topics[S.fid],file=el.files[0];el.value='';if(f&&file&&S.assets)(async()=>{try{const r=await S.assets.upload(await shrink(file));if(localKit&&String(r.id).startsWith('local-'))await localKit.assets.load(r.id);save(f.id,{cv:{...(S.topics[f.id].cv||{}),photo:r.id}})}catch(e){toast('Couldn’t use that image.')}})();return}
