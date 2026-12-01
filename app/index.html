@@ -506,7 +506,8 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .cvpick{display:flex;align-items:center;justify-content:center;gap:14px;height:270px}
 .cvpick .book{position:relative;left:auto;top:auto;margin:0;width:186px;transform:none!important;cursor:default;flex:none}
 .cvname{text-align:center;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin:0}
-.modal form{width:min(520px,100%)}
+.modal form{width:min(520px,100%);max-height:94vh;overflow-y:auto}
+.cvpick{height:230px}.cvpick .book{width:158px}
 .st-sleeve{--pg:#b3b4b6;--imgf:grayscale(1) contrast(1.12);--sh:0 1px 3px rgba(0,0,0,.35)}
 .st-spiral{--pg:#f5f5f3}
 .st-sleeve,.st-spiral{--fns:.9}
@@ -524,18 +525,60 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .shelfwrap.zoom .decor{opacity:0;transition:opacity .25s}
 @media(max-width:1180px){.decor{display:none}}
 @media (prefers-reduced-motion:reduce){.dec{animation:none}}
+.mform{display:flex;flex-direction:column;gap:0}
+.mform textarea{resize:vertical;font-family:inherit;line-height:1.35}
+.msum{font-size:13px;line-height:1.5;margin:14px 0 4px;color:var(--ink)}
+.msec{border:1px solid var(--ul);border-radius:8px;padding:10px 12px;margin-top:10px;background:#1c1e23;font-size:12.5px;line-height:1.45}
+.msec b{font-size:14px;display:block;margin-bottom:4px}
+.msec p{margin:0 0 6px;color:#cfccc5}
+.msec ul{margin:0 0 6px;padding-left:16px;color:#cfccc5}
+.msec .mq{font-style:italic;color:#b9a7ff}
+.mrow{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.mrow .tb{border-color:var(--ul);min-height:28px;padding:3px 9px;font-size:12px}
+.msrc{display:block;color:#9ec1ff;font-size:12px;margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ---------- the library as one long wall ---------- */
+main:has(.wall){padding-left:0;padding-right:0}
+.shelfwrap:has(.wall){max-width:none}
+.logo{font:400 15px/1 'Space Mono',monospace;letter-spacing:0}
+#splash b{font:400 24px/1 'Space Mono',monospace;letter-spacing:0}
+.wall{height:640px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none}
+.wall::-webkit-scrollbar{display:none}
+.wall.grab{cursor:grabbing}
+.track{display:flex;height:100%;width:max-content;padding-left:9vw}
+.wcol{flex:none;height:100%;position:relative}
+.wobj{position:absolute;transform:rotate(var(--r,0deg));filter:drop-shadow(0 5px 5px rgba(0,0,0,.2));pointer-events:none}
+.intro .wobj{animation:decin .7s cubic-bezier(.2,.8,.2,1) both}
+.intro .wj{animation:decin .7s cubic-bezier(.2,.8,.2,1) both}
+.wtext p{position:absolute;top:286px;left:0;margin:0;font:400 11px/1.75 'Inter Tight',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.wtext b{display:block;color:var(--ink);font-weight:600;margin-bottom:6px}
+.wall .book{left:50%;margin-left:-150px;width:300px;transform:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.wall .book:hover{transform:translateY(-6px)}
+.wall .book.blank{opacity:.78}
+.wall .book.opening{transform:scale(1.9)!important;transition:transform .8s cubic-bezier(.5,0,.3,1)}
+.cap{position:absolute;left:50%;margin-left:-150px;width:300px;font:400 11px/1.6 'Inter Tight',sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.cap b{font-weight:600;margin-right:10px}
+.cap small{display:block;font-size:10px;color:var(--dim)}
+.capb{display:flex;gap:12px;margin-top:5px;opacity:0;transition:opacity .2s;color:var(--dim);font-size:10px;align-items:center}
+.wj:hover .capb,.wj:focus-within .capb{opacity:1}
+.capb button{background:none;border:0;padding:0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.shelfwrap.zoom .wall{overflow:visible}
+.shelfwrap.zoom .wobj,.shelfwrap.zoom .cap,.shelfwrap.zoom .wtext{opacity:0;transition:opacity .25s}
+.shelfwrap.zoom .wj:has(.opening){z-index:60}
+.covpanel.float{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:45;max-height:60vh;overflow:auto}
+.rbtns{margin-top:6px}
 </style>
 
 <header class="bar band"><div class="in">
-  <button class="logo" data-act="nav" data-v="contents">scrappy</button>
+  <button class="logo" data-act="nav" data-v="contents">[scrappy]</button>
   <nav class="tabs"><button data-act="nav" data-v="contents" id="nv-contents">Library</button><button data-act="nav" data-v="log" id="nv-log">Logbook</button></nav>
   <span class="sp"></span>
   <span id="mode" style="font-size:12px;color:var(--dim)"></span><span id="ver" style="font-size:12px;color:var(--dim)"></span>
   <button class="btn" id="b-install" hidden>Install as desktop app</button>
   <button class="btn" data-act="spark" id="b-spark">Spark an idea</button>
+  <button class="btn" data-act="settings" id="b-set" hidden>Settings</button>
   <button class="btn dark" data-act="new" id="b-new">New journal</button>
 </div></header>
-<div id="splash"><b>scrappy<small>a book for curiosities</small></b></div>
+<div id="splash"><b>[scrappy]<small>a book for curiosities</small></b></div>
 <main id="app" class="band"><p class="status"></p></main>
 <div id="cutm" class="modal" hidden><div class="cutbox">
   <h2>Cut out</h2>
@@ -569,12 +612,12 @@ const STEPS=[['Curious','a spark'],['Exploring','reading around'],['Deep dive','
 const NUM=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const KICK={script:()=>'A Wonder Book production',editorial:(t,n)=>`Wonder Book — Vol. 1 — Entry ${n}`,zine:(t,n)=>`No. ${String(n).padStart(2,'0')} / ${shelf(t.shelf).n}`,xerox:(t,n)=>`${String(n).padStart(2,'0')} ${shelf(t.shelf).n} — ${new Date(t.created||Date.now()).getFullYear()}`,notebook:t=>fmtL(t.created||Date.now()),gallery:t=>shelf(t.shelf).n,journal:t=>'Field notes, begun '+fmtL(t.created||Date.now()),atlas:(t,n)=>'Chapter '+(NUM[n-1]||n)};
 const SPARKS=['The language of flowers in Victorian bouquets','How indigo dye changed the world','Medieval bestiaries','The secret history of buttons','Japanese boro mending','Egyptian faience and the colour blue','Corsets through the centuries','Norse myths of Yggdrasil','Bird nests as architecture','Elsa Schiaparelli and surrealist fashion','Lace-making towns of Flanders','Minoan frescoes','Raku firing','Moths, silk and the silkworm'];
-const TFONT={type:["'Special Elite',monospace",'Typewriter'],courier:["'Courier Prime',monospace",'Courier',700],mono:["'Space Mono',monospace",'Mono',700],hand:["'Reenie Beanie',cursive",'Scrawl'],pen:["'Caveat',cursive",'Pen',700],serif:["'EB Garamond',serif",'Italic serif',400,'italic'],display:["'Instrument Serif',serif",'Display serif'],bold:["'Inter Tight',sans-serif",'Bold sans',800]};
+const TFONT={sans:["'Inter Tight',sans-serif",'Plain sans',400],type:["'Special Elite',monospace",'Typewriter'],courier:["'Courier Prime',monospace",'Courier',700],mono:["'Space Mono',monospace",'Mono',700],hand:["'Reenie Beanie',cursive",'Scrawl'],pen:["'Caveat',cursive",'Pen',700],serif:["'EB Garamond',serif",'Italic serif',400,'italic'],display:["'Instrument Serif',serif",'Display serif'],bold:["'Inter Tight',sans-serif",'Bold sans',800]};
 const TCOL=['#1d1b18','#b3261e','#23408e','#5b4a8a','#6b6b6b','#ffffff'];
 const KINDS=['images','notes','texts','stickers','shapes'];
 const UK=['images','notes','texts','stickers','shapes','style','paper','pcount'],UD={images:[],notes:[],texts:[],stickers:[],shapes:[],style:'',paper:'',pcount:1};
 
-const S={topics:{},view:'contents',open:null,sel:null,pno:0,fid:null,multi:[],ncv:0,tab:'templates',zoom:1,undo:{},redo:{},clip:[],undoing:false,coverEdit:false,confirmPg:false,loaded:false,err:'',db:null,assets:null,sample:null,dl:null,canWrite:true,hole:{},holeBusy:false,holeAdded:{},editA:null,stream:{},askBusy:{},confirmDel:false,modal:false,spark:null,sparkBusy:false,uploading:0,lock:false,dirty:false};
+const S={topics:{},view:'contents',open:null,sel:null,pno:0,fid:null,multi:[],ncv:0,magBusy:'',magAns:null,packBusy:'',settings:false,setMsg:'',tab:'templates',zoom:1,undo:{},redo:{},clip:[],undoing:false,coverEdit:false,confirmPg:false,loaded:false,err:'',db:null,assets:null,sample:null,dl:null,canWrite:true,hole:{},holeBusy:false,holeAdded:{},editA:null,stream:{},askBusy:{},confirmDel:false,modal:false,spark:null,sparkBusy:false,uploading:0,lock:false,dirty:false};
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3600)}
 const shelfItems=()=>{const all=order();return [...all,...Array.from({length:S.canWrite?Math.max(1,5-all.length):0},(_,i)=>({id:'~blank'+i}))]};
 const order=()=>Object.values(S.topics).sort((a,b)=>(a.created||0)-(b.created||0));
@@ -598,20 +641,21 @@ function mkStamp(kind){const W=360,H=kind==='date'?130:340,c=mk(W,H),g=c.getCont
   if(kind==='star'){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?62:150;g.lineTo(W/2+Math.cos(a)*r,H/2+Math.sin(a)*r)}g.closePath();g.fill()}
   if(kind==='post'){g.beginPath();g.arc(120,H/2,96,0,6.3);g.stroke();g.lineWidth=3;g.beginPath();g.arc(120,H/2,70,0,6.3);g.stroke();g.font="700 26px 'Courier Prime','Courier New',monospace";g.fillText('WONDER',120,H/2-14);g.fillText('BOOK',120,H/2+18);g.lineWidth=4;for(let i=0;i<5;i++){g.beginPath();for(let x=215;x<W-6;x+=6)g.lineTo(x,H/2-52+i*26+Math.sin(x/11)*6);g.stroke()}}
   g.globalCompositeOperation='destination-out';for(let i=0;i<W*H/38;i++){g.globalAlpha=rnd()*.9;g.beginPath();g.arc(rnd()*W,rnd()*H,rnd()*rnd()*2.6,0,6.3);g.fill()}return c}
-const STK={'tape-cream':['Masking tape'],'tape-pink':['Pink tape'],'tape-clear':['Clear tape'],'tape-black':['Black tape'],'scrap-kraft':['Kraft paper'],'scrap-ledger':['Lined paper'],'scrap-grid':['Graph paper'],'scrap-news':['Newspaper clipping'],'scrap-black':['Black paper'],'scrap-blue':['Blue paper'],'scrap-red':['Red paper'],'eph-flower':['Pressed flower'],'eph-fern':['Pressed fern'],'eph-feather':['Feather'],'eph-lace':['Lace'],'eph-sketch':['Pencil sketch'],'eph-ticket':['Ticket'],'eph-clip':['Paperclip'],'eph-bulldog':['Bulldog clip'],'eph-band':['Elastic band'],'eph-tag':['Hang tag'],'eph-swatch':['Jersey swatch'],'eph-swatch2':['Rib swatch'],'eph-pinkticket':['Pink ticket'],'eph-stamp':['Postage stamp'],'eph-pass':['Boarding pass'],'find-rose':['Taped rose'],'find-eucalyptus':['Taped eucalyptus'],'find-pansy':['Taped pansy'],'find-grass':['Taped grasses'],'find-fernleaf':['Taped ginkgo'],'stamp-date':['Date stamp',()=>mkStamp('date')],'stamp-star':['Star stamp',()=>mkStamp('star')],'stamp-post':['Postmark',()=>mkStamp('post')]};
-const STKW={'eph-bulldog':20,'eph-band':64,'eph-tag':12,'eph-swatch':22,'eph-swatch2':22,'eph-pinkticket':12,'eph-stamp':11,'eph-pass':32,'find-rose':16,'find-eucalyptus':18,'find-pansy':20,'find-grass':16,'find-fernleaf':22,'eph-clip':7,'eph-flower':22,'eph-fern':28,'eph-feather':36,'eph-lace':42,'eph-sketch':28,'eph-ticket':24};
+const STK={'tape-cream':['Masking tape'],'tape-pink':['Pink tape'],'tape-clear':['Clear tape'],'tape-black':['Black tape'],'tape-smiley':['Smiley tape'],'scrap-flowers':['Typed scrap'],'scrap-kraft':['Kraft paper'],'scrap-ledger':['Lined paper'],'scrap-grid':['Graph paper'],'scrap-news':['Newspaper clipping'],'scrap-black':['Black paper'],'scrap-blue':['Blue paper'],'scrap-red':['Red paper'],'eph-flower':['Pressed flower'],'eph-fern':['Pressed fern'],'eph-feather':['Feather'],'eph-lace':['Lace'],'eph-sketch':['Pencil sketch'],'eph-ticket':['Ticket'],'eph-clip':['Paperclip'],'eph-bulldog':['Bulldog clip'],'eph-band':['Elastic band'],'eph-tag':['Hang tag'],'eph-swatch':['Jersey swatch'],'eph-swatch2':['Rib swatch'],'eph-pinkticket':['Pink ticket'],'eph-stamp':['Postage stamp'],'eph-pass':['Boarding pass'],'find-rose':['Taped rose'],'find-eucalyptus':['Taped eucalyptus'],'find-pansy':['Taped pansy'],'find-grass':['Taped grasses'],'find-fernleaf':['Taped ginkgo'],'stamp-date':['Date stamp',()=>mkStamp('date')],'stamp-star':['Star stamp',()=>mkStamp('star')],'stamp-post':['Postmark',()=>mkStamp('post')]};
+const STKW={'tape-smiley':24,'scrap-flowers':20,'eph-bulldog':20,'eph-band':64,'eph-tag':12,'eph-swatch':22,'eph-swatch2':22,'eph-pinkticket':12,'eph-stamp':11,'eph-pass':32,'find-rose':16,'find-eucalyptus':18,'find-pansy':20,'find-grass':16,'find-fernleaf':22,'eph-clip':7,'eph-flower':22,'eph-fern':28,'eph-feather':36,'eph-lace':42,'eph-sketch':28,'eph-ticket':24};
 function stickerCanvas(n){return SC[n]||(SC[n]=STK[n][1]())}
 function stickerURL(n){if(!STK[n])n='tape-cream';if(!STK[n][1])return 'tex/'+n+'.webp';if(SU[n])return SU[n];const d=stickerCanvas(n).toDataURL('image/png'),b=atob(d.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return SU[n]=URL.createObjectURL(new Blob([u],{type:'image/png'}))}
 
 /* ---------- writes ---------- */
-const queues={};
+const queues={},PEND={n:0,flush:null};
 function save(id,patch,logText){
   const t=S.topics[id];if(!t||!S.db)return;
   if(!S.undoing&&UK.some(k=>k in patch)){const snap={};UK.forEach(k=>snap[k]=t[k]??UD[k]);(S.undo[id]=S.undo[id]||[]).push(snap);if(S.undo[id].length>60)S.undo[id].shift();S.redo[id]=[]}
   patch={...patch,updated:Date.now()};
   if(logText)patch.log=[...(t.log||[]),{ts:Date.now(),t:logText}].slice(-200);
   S.topics[id]={...t,...patch};render();
-  queues[id]=(queues[id]||Promise.resolve()).then(()=>S.db.doc('topics/'+id).update(patch)).catch(e=>toast(e?.code==='permission_denied'?'Only the book’s owner or editors can change it.':'Couldn’t save that. Try again.'));
+  PEND.n++;
+  queues[id]=(queues[id]||Promise.resolve()).then(()=>S.db.doc('topics/'+id).update(patch)).finally(()=>{PEND.n--;if(!PEND.n&&PEND.flush)PEND.flush()}).catch(e=>toast(e?.code==='permission_denied'?'Only the book’s owner or editors can change it.':'Couldn’t save that. Try again.'));
 }
 async function createTopic(title,sk,q,blurb,extra){
   const id=(title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,30)||'page')+'-'+uid().slice(0,4);
@@ -694,64 +738,181 @@ function coverOf(t,num){
   }
   return `<span class="cov k-${kind}"><span class="inside st-${st} pp"></span><span class="front">${body}</span></span>`;
 }
-// free arrangements of taped finds around the cover: [x from centre, y, width, height, tilt, kind]
-// kinds: b = bare find, c = white card, u = blue card with a silhouette, p = photo card, w = wide (boarding pass), s = small (stamp, ticket)
-const LAYS=[
- [[-545,18,150,235,-5,'b'],[-372,66,150,200,3,'c'],[-196,26,118,172,6,'b'],[-520,298,132,172,4,'u'],[-356,316,232,108,-3,'w'],[-176,236,96,118,-8,'s'],[326,372,96,128,7,'b']],
- [[-536,44,158,208,2,'c'],[-342,14,132,226,-7,'b'],[-186,74,104,132,5,'s'],[-540,302,224,104,3,'w'],[-282,276,150,200,-3,'u'],[328,52,92,116,-6,'s']],
- [[-500,22,206,282,-3,'b'],[-262,48,142,188,4,'c'],[-262,272,142,188,-2,'p'],[-496,348,150,112,6,'s'],[322,318,112,176,5,'b']],
- [[-548,58,132,176,-4,'p'],[-398,26,132,176,3,'c'],[-248,68,132,176,-2,'u'],[-536,282,172,236,5,'b'],[-336,306,232,106,-4,'w'],[330,36,94,120,8,'s']],
- [[-470,14,128,196,7,'b'],[-560,180,150,200,-3,'c'],[-318,120,170,230,2,'p'],[-150,40,96,120,-9,'s'],[-520,410,230,104,2,'w'],[-190,330,110,160,-6,'b'],[324,200,100,150,4,'b']]];
-const BARE=['find-rose','find-eucalyptus','find-pansy','find-grass','find-fernleaf','eph-flower','eph-fern','eph-feather'],SMALL=['eph-stamp','eph-ticket'];
-function cardsFor(t,pos){
-  const h=hash(t?t.id:'blank'+pos),lay=LAYS[(t?h:pos)%LAYS.length],imgs=[];const seen=new Set();
-  (t?.images||[]).forEach(m=>{if(!m.cut&&!seen.has(m.id)&&imgs.length<3){seen.add(m.id);imgs.push(m.id)}});
-  let bi=h%BARE.length,si=h%SMALL.length,pi=0;
-  return `<div class="decor">${lay.map(([x,y,w,hh,r,k],i)=>{
-    const st=`left:calc(50% + ${x}px);top:${y}px;width:${w}px;height:${hh}px;--r:${r}deg;animation-delay:${i*70}ms`;
-    const useImg=(k==='p'||k==='c')&&imgs[pi];
-    if(useImg){const id=imgs[pi++];return `<span class="dec card" style="${st}"><img class="pimg ${k==='p'?'bw':''}" src="${esc(src(id))}" alt=""><i class="ptape" style="--tr:${(h>>i)%7-3}deg"></i></span>`}
-    if(k==='w')return `<span class="dec" style="${st}"><img src="tex/eph-pass.webp" alt=""></span>`;
-    if(k==='s')return `<span class="dec" style="${st}"><img src="tex/${SMALL[si++%SMALL.length]}.webp" alt=""></span>`;
-    const f=BARE[bi++%BARE.length];
-    if(k==='b')return `<span class="dec" style="${st}"><img src="tex/${f}.webp" alt=""></span>`;
-    return `<span class="dec card ${k==='u'?'blue':''}" style="${st}"><img class="pfind ${k==='u'?'inv':''}" src="tex/${f}.webp" alt=""><i class="ptape" style="--tr:${(h>>i)%7-3}deg"></i></span>`;
-  }).join('')}</div>`;
+// The library is one long wall. Between the journals sit single objects, each placed by hand: [piece, width px, top px, tilt]
+const INTER=[
+ [['find-rose',104,96,-4]],
+ [['tape-cream',112,132,-13],['eph-stamp',66,402,6]],
+ [['eph-pass',214,438,-3]],
+ [['find-eucalyptus',118,236,5]],
+ [['eph-ticket',118,104,8],['tape-clear',104,486,3]],
+ [['find-pansy',128,318,-6]],
+ [['eph-feather',204,150,-10]],
+ [['find-grass',104,330,4],['tape-pink',92,84,-21]],
+ [['find-fernleaf',168,108,3]],
+ [['eph-stamp',62,262,-4]],
+ [['scrap-flowers',92,206,3]],
+ [['tape-smiley',170,470,-5]]];
+const JY=[70,116,52,132,88,60];
+function wallObjs(k,delay){
+  const set=INTER[k%INTER.length],w=Math.max(...set.map(o=>o[1]))+((k*37)%70)+90;
+  return `<div class="wcol" style="width:${w}px">${set.map(([n,sz,y,r],j)=>`<img class="wobj" src="tex/${n}.webp" alt="" style="width:${sz}px;top:${y}px;left:${((k*29+j*41)%Math.max(1,w-sz))}px;--r:${r}deg;animation-delay:${delay+j*90}ms">`).join('')}</div>`;
 }
 function contents(){
   const all=order(),W=S.canWrite,items=shelfItems();
-  if(!items.some(t=>t.id===S.fid))S.fid=items[0]?.id||null;
-  const fi=Math.max(0,items.findIndex(t=>t.id===S.fid)),f=items[fi],real=f&&S.topics[f.id]?S.topics[f.id]:null,sp=S.spark;
-  const tx=o=>o===0?130:o>0?170+o*400:o*400-360;
-  const books=items.map((t,i)=>{const o=i-fi,r=S.topics[t.id];return `<button class="book ${r?'':'blank'}" style="--tx:${tx(o)}px;--o:${o};--s:${o?.8:1};opacity:${Math.abs(o)>2?0:1};z-index:${10-Math.abs(o)}" data-act="${o?'focus':r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}" ${Math.abs(o)>2?'tabindex="-1"':''}>${coverOf(r||null,i+1)}</button>`}).join('');
-  const cv=real?.cv||{},kind=COVERS[cv.kind]?cv.kind:CK[fi%CK.length];
-  const pick=(k,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k}" data-v="${v}">${l}</button>`;
-  return `<div class="shelfwrap">
-    <div class="shelf" id="shelf">${f?cardsFor(real,fi):''}${books}</div>
-    <div class="shelfmeta"><b>${real?esc(real.title):all.length?'A blank journal':'Your library'}</b><span>${real?`${plural(pageCount(real),'page')} — ${esc(STEPS[real.status||0][0])} — ${plural((real.questions||[]).filter(q=>!q.done).length,'open question')}`:all.length?'Click it to start something new':'Every journal is blank. Click one to start your first.'}</span></div>
+  const real=S.fid&&S.topics[S.fid]?S.topics[S.fid]:null,sp=S.spark,cv=real?.cv||{};
+  const kindOf=(t,i)=>COVERS[t.cv?.kind]?t.cv.kind:CK[i%CK.length],kind=real?kindOf(real,all.findIndex(x=>x.id===real.id)):'';
+  let h=`<div class="wcol wtext" style="width:230px"><p><b>[scrappy] library</b>${plural(all.length,'journal')}<br>${all.reduce((n,t)=>n+pageCount(t),0)} pages<br>${dots(Date.now())}</p></div>`,k=0;
+  items.forEach((t,i)=>{
+    const r=S.topics[t.id],y=JY[i%JY.length];
+    h+=wallObjs(k++,i*120);
+    h+=`<div class="wcol wj" style="width:${380+((i*61)%90)}px"><button class="book ${r?'':'blank'}" style="top:${y}px" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
+      <div class="cap" style="top:${y+418}px"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank'}<small>${r?`${plural(pageCount(r),'page')} — ${esc(STEPS[r.status||0][0])} — ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
+      ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`;
+    if(i%2===1)h+=wallObjs(k++,i*120+60);
+  });
+  h+=wallObjs(k++,0)+`<div class="wcol" style="width:18vw"></div>`;
+  const pick=(k2,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k2}" data-v="${v}">${l}</button>`;
+  const intro=S.wallSeen?'':'intro';S.wallSeen=true;
+  return `<div class="shelfwrap ${intro}">
+    <div class="wall" id="wall"><div class="track">${h}</div></div>
     <div class="rbtns">
-      <button class="rb arrow" data-act="step" data-d="-1" aria-label="Previous journal" ${fi>0?'':'disabled'}>${ico('left')}</button>
-      ${real&&W?`<button class="rb" data-act="covedit" aria-label="Customise the cover" title="Customise the cover">${ico('brush')}</button>`:''}
-      ${real?`<button class="rb" data-act="open" data-id="${esc(real.id)}" aria-label="Open journal" title="Open">${ico('open')}</button>`:''}
-      ${real&&W?`<button class="rb" data-act="shelfdel" aria-label="Delete journal" title="Delete">${ico('bin')}</button>`:''}
+      <button class="rb arrow" data-act="wallgo" data-d="-1" aria-label="Scroll back">${ico('left')}</button>
       ${W?`<button class="rb" data-act="new" aria-label="New journal" title="New journal">${ico('plus')}</button>`:''}
-      <button class="rb arrow" data-act="step" data-d="1" aria-label="Next journal" ${fi<items.length-1?'':'disabled'}>${ico('right')}</button>
+      <button class="rb arrow" data-act="wallgo" data-d="1" aria-label="Scroll on">${ico('right')}</button>
     </div>
-    ${S.confirmDel&&real?`<p style="font-size:14px">Throw “${esc(real.title)}” away for good? <button class="lnk warn" data-act="shelfdelyes">Yes, throw it away</button> <button class="lnk" data-act="delcancel">Keep it</button></p>`:''}
-    ${S.coverEdit&&real&&W?`<div class="covpanel">
-      <div class="row"><b>Customise the cover</b><span class="sp" style="flex:1"></span><button class="lnk" data-act="covedit">Done</button></div>
-      <div class="row"><span class="cl">Cover</span>${CK.map(k=>pick('kind',k,kind,COVERS[k][0])).join('')}</div>
+    ${S.coverEdit&&real&&W?`<div class="covpanel float">
+      <div class="row"><b>Cover of “${esc(real.title)}”</b><span class="sp" style="flex:1"></span><button class="lnk" data-act="covedit">Done</button></div>
+      <div class="row"><span class="cl">Cover</span>${CK.map(c=>pick('kind',c,kind,COVERS[c][0])).join('')}</div>
       ${kind==='folder'?`<div class="row"><span class="cl">Board</span>${BOARDS.map(([c,l])=>`<button class="dot ${(cv.board||'#ffffff')===c?'on':''}" style="background:${c==='#ffffff'?'#d8d6d0':c};width:28px;height:28px" data-act="cv" data-k="board" data-v="${c}" title="${l}" aria-label="${l}"></button>`).join('')}</div>
-      <div class="row"><span class="cl">Sheet</span>${Object.entries(BASES).map(([k,[l]])=>pick('base',k,cv.base||'stars',l)).join('')}</div>
-      <div class="row"><span class="cl">Top paper</span>${Object.entries(SHEETS).map(([k,[l]])=>pick('sheet',k,cv.sheet||'blue',l)).join('')}</div>
-      <div class="row"><span class="cl">Held by</span>${Object.entries(CLIPS).map(([k,[l]])=>pick('clip',k,cv.clip||'both',l)).join('')}</div>
-      <div class="row"><span class="cl">Lettering</span><select data-cvfont aria-label="Lettering">${Object.entries(TFONT).map(([k,v])=>`<option value="${k}" ${(cv.font||'display')===k?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:''}
+      <div class="row"><span class="cl">Sheet</span>${Object.entries(BASES).map(([c,[l]])=>pick('base',c,cv.base||'stars',l)).join('')}</div>
+      <div class="row"><span class="cl">Top paper</span>${Object.entries(SHEETS).map(([c,[l]])=>pick('sheet',c,cv.sheet||'blue',l)).join('')}</div>
+      <div class="row"><span class="cl">Held by</span>${Object.entries(CLIPS).map(([c,[l]])=>pick('clip',c,cv.clip||'both',l)).join('')}</div>
+      <div class="row"><span class="cl">Lettering</span><select data-cvfont aria-label="Lettering">${Object.entries(TFONT).map(([c,v])=>`<option value="${c}" ${(cv.font||'display')===c?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:''}
       <div class="row"><span class="cl">Title</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-cvtitle ${cv.title===false?'':'checked'}> Show the title</label></div>
       <div class="row"><span class="cl">Photo</span>${(real.images||[]).slice(0,10).map(m=>`<button class="cthumb ${cv.photo===m.id?'on':''}" style="background-image:url(${esc(src(m.id))})" data-act="cv" data-k="photo" data-v="${esc(m.id)}" aria-label="Use this image"></button>`).join('')}${S.assets?`<label class="btn small" style="cursor:pointer">Upload<input type="file" accept="image/*" data-act="coverup" hidden></label>`:''}${cv.photo?pick('photo','','x','No photo'):''}</div>
-      <div class="row"><span class="cl">Inside</span>${SKEYS.map(k=>`<button class="sw st-${k}" data-act="cvstyle" data-v="${k}" aria-pressed="${k===styleOf(real)}" title="${STYLES[k]}"><b>${STYLES[k]}</b></button>`).join('')}</div>
+      <div class="row"><span class="cl">Inside</span>${SKEYS.map(c=>`<button class="sw st-${c}" data-act="cvstyle" data-v="${c}" aria-pressed="${c===styleOf(real)}" title="${STYLES[c]}"><b>${STYLES[c]}</b></button>`).join('')}</div>
     </div>`:''}
     ${sp?`<div class="spark" style="max-width:520px;margin:14px auto;text-align:left"><h3>${esc(sp.title)}</h3><p>${esc(sp.why)}</p>${sp.question?`<p><i>${esc(sp.question)}</i></p>`:''}<div style="display:flex;gap:6px;flex-wrap:wrap">${W?'<button class="btn dark small" data-act="sparkadd">Start this journal</button>':''}<button class="btn small" data-act="spark">Another</button><button class="lnk" data-act="sparkx">Close</button></div></div>`:''}
   </div>`;
+}
+/* ---------- AI: Claude inside claude.ai, or the person's own OpenAI key in the desktop app ---------- */
+const DESK=location.protocol==='app:'||location.protocol==='file:';
+const clean=s=>String(s??'').replace(/\s*\(\[[^\]]*\]\([^)]*\)\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').trim();
+const AI={key:'',model:'gpt-5.4-mini',
+  async call(prompt,web){
+    const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Authorization':'Bearer '+AI.key,'Content-Type':'application/json'},body:JSON.stringify({model:AI.model,input:prompt,...(web?{tools:[{type:'web_search'}]}:{})})});
+    const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw {code:r.status===401?'badkey':r.status===429?'rate_limited':'failed',message:d.error?.message||''};
+    const parts=(d.output||[]).filter(o=>o.type==='message').flatMap(o=>o.content||[]),sources=[];
+    parts.forEach(c=>(c.annotations||[]).forEach(a=>{const u=String(a.url||'').replace(/[?&]utm_source=openai/,'');if(/^https:\/\//.test(u)&&!sources.some(s=>s.url===u))sources.push({title:String(a.title||u).slice(0,120),url:u})}));
+    return {text:parts.map(c=>c.text||'').join(''),sources};
+  },
+  parse(text){const i=text.indexOf('{'),j=text.lastIndexOf('}');if(i<0||j<i)throw {code:'invalid_json'};return JSON.parse(text.slice(i,j+1))},
+  shim(){const f=async(input,opts)=>{const p=typeof input==='string'?input:input.map(m=>m.content).join('\n');const r=await AI.call(p);opts?.onText?.({text:r.text,delta:r.text});return {text:r.text}};f.json=async input=>AI.parse((await AI.call(String(input))).text);f.__shim=1;return f},
+  async research(prompt){if(AI.key){const r=await AI.call(prompt,true);return {data:AI.parse(r.text),sources:r.sources}}return {data:await S.sample.json(prompt),sources:[]}},
+  async image(prompt){
+    const r=await fetch('https://api.openai.com/v1/images/generations',{method:'POST',headers:{'Authorization':'Bearer '+AI.key,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-image-1.5',prompt,size:'1024x1024',quality:'low',background:'transparent',output_format:'png',n:1})});
+    const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw {code:r.status===401?'badkey':r.status===429?'rate_limited':'failed',message:d.error?.message||''};
+    const bin=atob(d.data[0].b64_json),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:'image/png'});
+  }};
+function setKey(k){AI.key=k||'';if(AI.key&&(!S.sample||S.sample.__shim))S.sample=AI.shim();else if(!AI.key&&S.sample?.__shim)S.sample=null}
+const aiErr=e=>e?.code==='badkey'?'OpenAI didn’t accept that key. Check it in Settings.':e?.code==='rate_limited'?'Too many requests just now. Try again in a minute.':e?.code==='not_granted'?'AI isn’t allowed on this page.':'That didn’t work. Try again.';
+async function trimPng(blob){
+  const bm=await createImageBitmap(blob),c=mk(bm.width,bm.height),g=c.getContext('2d');g.drawImage(bm,0,0);
+  const a=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=-1,y1=-1;
+  for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2)if(a[(y*c.width+x)*4+3]>24){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  if(x1<0)return blob;const w=x1-x0+2,h=y1-y0+2,k=Math.min(1,640/Math.max(w,h)),o=mk(Math.round(w*k),Math.round(h*k));
+  o.getContext('2d').drawImage(c,x0,y0,w,h,0,0,o.width,o.height);return await new Promise(r=>o.toBlob(b=>r(b||blob),'image/png'));
+}
+/* ---------- Magpie, the researcher ---------- */
+async function magResearch(id,topic,auto){
+  const t=S.topics[id];if(!t||!S.sample||S.magBusy)return;
+  S.magBusy='Magpie is out collecting…';render();
+  try{
+    const b=t.brief||{};
+    const {data,sources}=await AI.research(`You are Magpie, a research assistant inside a visual scrapbook app. The person is curious, visually minded and works in fashion. ${AI.key?'Use web search to check facts.':''}
+Research this for their journal "${t.title}": ${topic||t.title}.${b.about?`\nWhat they said it is about: ${b.about}`:''}${b.motifs?`\nMotifs they associate with it: ${b.motifs}`:''}
+Break it into 5 sections that would each make a good scrapbook page. Reply with JSON only, no links or citations inside the JSON:
+{"summary":"two vivid sentences","sections":[{"title":"max 5 words","summary":"2-3 sentences","facts":["two short striking facts with real names and dates"],"question":"one question worth chasing","image":"a 2-4 word phrase to search a museum image archive"}]}`);
+    const mag={ts:Date.now(),topic:topic||t.title,summary:clean(data.summary),sections:(data.sections||[]).slice(0,6).map(s=>({title:clean(s.title).slice(0,60),summary:clean(s.summary),facts:(s.facts||[]).slice(0,3).map(clean),question:clean(s.question),image:clean(s.image).slice(0,60)})),sources:(sources||[]).slice(0,10)};
+    const cur=S.topics[id];if(!cur)return;
+    save(id,{magpie:mag,blurb:cur.blurb||mag.summary},'Magpie researched: '+mag.topic);
+    S.magBusy='';render();
+    if(auto&&S.open===id)for(const i of [0,1])await magPage(id,i);
+  }catch(e){S.magBusy='';toast(aiErr(e));render()}
+}
+async function magPage(id,i){
+  const t=S.topics[id],sec=t?.magpie?.sections?.[i];if(!sec||S.open!==id)return;
+  const st=styleOf(t),pg=pagePieces(t).length?pageCount(t):S.pno,mkp=o=>({id:uid(),pg,r:0,...o});let z=1;
+  const slots=[mkp({shape:'slot',x:56,y:10,w:21,ar:1.25,frame:'border',z:z++}),mkp({shape:'slot',x:79,y:17,w:16,ar:1.2,z:z++})];
+  const texts=[mkp({t:sec.title,font:HFONT[st],color:TCOL[0],bg:'',fs:3.2,x:6,y:8,w:40,z:z++}),mkp({t:sec.summary,font:'sans',color:TCOL[0],bg:'',fs:1.3,x:6,y:28,w:32,z:z++}),...(sec.question?[mkp({t:sec.question,font:'hand',color:'#5b4a8a',bg:'',fs:2.3,x:56,y:76,w:38,r:-2,z:z++})]:[])];
+  const notes=sec.facts.slice(0,2).map((f,k)=>mkp({t:f,ts:Date.now(),by:'magpie',x:7+k*20,y:62+k*4,w:17,r:k?2:-2,z:z++}));
+  S.pno=pg;setSel([]);
+  save(id,{pcount:Math.max(pageCount(t),pg+1),shapes:[...(t.shapes||[]),...slots],texts:[...(t.texts||[]),...texts],notes:[...(t.notes||[]),...notes],questions:sec.question&&!(t.questions||[]).some(q=>q.q===sec.question)?[...(t.questions||[]),{id:uid(),q:sec.question,a:'',done:false}]:(t.questions||[])},'Magpie made a page: '+sec.title);
+  if(DESK&&S.assets&&sec.image)await sourcePics(id,sec.image,slots.map(s=>s.id));
+}
+async function sourcePics(id,q,slotIds){
+  try{
+    const u='https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iiprop=url|extmetadata|mime&iiurlwidth=900&gsrsearch='+encodeURIComponent(q+' filetype:bitmap');
+    const d=await (await fetch(u)).json();
+    const ok=Object.values(d.query?.pages||{}).sort((a,b)=>(a.index||0)-(b.index||0)).map(p=>({title:String(p.title||'').replace(/^File:|\.\w+$/g,''),ii:p.imageinfo?.[0]})).filter(p=>p.ii?.thumburl&&/jpeg|png/.test(p.ii.mime||'')&&/^(public domain|pd|cc0|cc by)/i.test(p.ii.extmetadata?.LicenseShortName?.value||''));
+    for(const [k,p] of ok.slice(0,slotIds.length).entries()){
+      const blob=await (await fetch(p.ii.thumburl)).blob(),r=await S.assets.upload(blob);
+      if(localKit&&String(r.id).startsWith('local-'))await localKit.assets.load(r.id);
+      if(S.open!==id)return;
+      fillSlot(slotIds[k],r.id);const t=S.topics[id],page=p.ii.descriptionurl;
+      if(t&&/^https:\/\//.test(page||''))save(id,{links:[...(t.links||[]),{id:uid(),type:'image',label:`${p.title.slice(0,70)} (${p.ii.extmetadata.LicenseShortName.value}, Wikimedia Commons)`,url:page}]});
+    }
+    setSel([]);render();
+  }catch(e){}
+}
+async function magAsk(id,q){
+  const t=S.topics[id];if(!t||!S.sample||S.magBusy||!q)return;
+  S.magBusy='Magpie is looking that up…';S.magAns=null;render();
+  try{
+    const p=`You are Magpie, a research assistant in a scrapbook app. Journal: "${t.title}". Answer in under 110 words, concretely, with real names and dates, plain text with no links or markdown. Question: ${q}`;
+    if(AI.key){const r=await AI.call(p,true);S.magAns={q,a:clean(r.text),sources:r.sources.slice(0,4)}}else{const r=await S.sample(p);S.magAns={q,a:r.text.trim(),sources:[]}}
+  }catch(e){toast(aiErr(e))}
+  S.magBusy='';render();
+}
+function magPanel(t){
+  if(!S.sample)return `<h3>Magpie</h3><p class="hintp">Magpie researches a subject with you, breaks it into pages, and finds pictures.</p>${DESK?`<p class="hintp">It needs an OpenAI key to work in this app.</p><button class="tb wide acc" data-act="settings">Add your key in Settings</button>`:'<p class="hintp">It isn’t available in this view.</p>'}`;
+  const m=t.magpie,a=S.magAns;
+  return `<h3>Magpie, your researcher</h3>
+   <form data-act="magres" class="mform"><textarea class="pin" id="in-mag" name="q" rows="2" placeholder="What should Magpie look into?">${esc(m?.topic||t.title)}</textarea><button class="tb wide acc" ${S.magBusy?'disabled':''}>${S.magBusy||(m?'Research again':'Research this')}</button></form>
+   ${m?`<p class="msum">${esc(m.summary)}</p>${m.sections.map((s,i)=>`<div class="msec"><b>${esc(s.title)}</b><p>${esc(s.summary)}</p><ul>${s.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${s.question?`<p class="mq">${esc(s.question)}</p>`:''}<div class="mrow"><button class="tb" data-act="magpage" data-i="${i}">Make a page</button><button class="tb" data-act="magpin" data-i="${i}">Pin the facts</button></div></div>`).join('')}
+   <button class="tb wide" data-act="magall">Make a page for every section</button>
+   ${m.sources?.length?`<h3>Sources</h3>${m.sources.map(s=>`<a class="msrc" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}`:''}`:`<p class="hintp">${AI.key?'Magpie searches the web, then splits the subject into sections you can turn into pages.':'Magpie splits the subject into sections you can turn into pages.'}${DESK?' Pictures come from Wikimedia Commons, with credits saved to your Library.':''}</p>`}
+   <h3>Ask Magpie</h3><form data-act="magask" class="nform"><input class="pin" id="in-magq" name="q" placeholder="Ask anything about this…" autocomplete="off"><button class="tb" ${S.magBusy?'disabled':''}>Ask</button></form>
+   ${a?`<div class="msec"><b>${esc(a.q)}</b><p>${esc(a.a)}</p>${a.sources.map(s=>`<a class="msrc" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}<div class="mrow"><button class="tb" data-act="magpinans">Pin as a note</button></div></div>`:''}`;
+}
+/* ---------- sticker packs made for one journal ---------- */
+const SKIND={sticker:s=>`A single cute, slightly trashy Y2K-style die-cut sticker of ${s}, thick white sticker border, glossy, kitsch, bright colours`,stamp:s=>`A single rubber ink stamp impression of ${s}, one colour of slightly faded ink, rough distressed edges`,postit:s=>`A single pastel sticky note, slightly curled at one corner, with a quick felt-tip marker doodle of ${s}`,label:s=>`A single vintage price-tag style label sticker with a tiny illustration of ${s}, scalloped edge, slightly worn`,ticket:s=>`A single small retro paper ticket stub decorated with ${s}, perforated edge, faded colours`,washi:s=>`A single torn strip of beige paper washi tape printed with a repeating row of simple hand-drawn black outline doodles of ${s}, slightly wrinkled`,scrap:s=>`A small hand-torn scrap of off-white typewriter paper with ragged edges, decorated with simple hand-drawn black outline doodles of ${s}`,puffy:s=>`A single puffy glittery 3D bubble sticker of ${s}, shiny highlights, childhood sticker-book style`};
+async function makeStickers(id,one){
+  const t=S.topics[id];if(!t||!AI.key||S.packBusy)return;
+  if(!S.assets){toast('Stickers need image storage, which isn’t available here.');return}
+  S.packBusy='Thinking of stickers…';render();
+  try{
+    let ideas;const b=t.brief||{};
+    if(one)ideas=[{name:one,kind:'sticker',subject:one}];
+    else{const d=AI.parse((await AI.call(`Invent 8 small collage stickers for a scrapbook journal called "${t.title}".${b.about?` About: ${b.about}.`:''}${b.motifs?` Motifs: ${b.motifs}.`:''}${b.mood?` Mood: ${b.mood}.`:''} Each must be a concrete object or motif closely tied to the subject. Mix the kinds. JSON only: {"stickers":[{"name":"2-3 words","kind":"sticker|stamp|postit|label|ticket|puffy|washi|scrap","subject":"a short visual description"}]}`)).text);ideas=(d.stickers||[]).slice(0,8)}
+    for(const [i,s] of ideas.entries()){
+      S.packBusy=one?'Making your sticker…':`Making sticker ${i+1} of ${ideas.length}…`;render();
+      const blob=await trimPng(await AI.image(`${(SKIND[s.kind]||SKIND.sticker)(clean(s.subject).slice(0,160))}${b.mood?', '+b.mood+' mood':''}. Centred, isolated on a fully transparent background, no shadow, no readable text.`));
+      const r=await S.assets.upload(blob);if(localKit&&String(r.id).startsWith('local-'))await localKit.assets.load(r.id);
+      const cur=S.topics[id];if(!cur)break;
+      save(id,{pack:[...(cur.pack||[]),{id:r.id,name:clean(s.name).slice(0,40)}]},i===0?(one?'Made a sticker: '+one:'Made a sticker pack'):'');
+    }
+  }catch(e){toast(aiErr(e))}
+  S.packBusy='';render();
+}
+function settingsModal(){
+  return `<div class="modal" data-act="closeset"><form data-act="savekey">
+    <h2>Settings</h2>
+    <p style="margin:0;font-size:14px;line-height:1.5">Magpie, sticker packs and the other AI features run on your own OpenAI key. The key is kept on this computer only. What you use is charged to your OpenAI account: research is typically a penny or two a go, and a pack of eight stickers a few pence to around 20p.</p>
+    <label>OpenAI API key<input class="field" id="set-key" name="key" type="password" placeholder="${AI.key?'A key is saved. Paste a new one to replace it.':'sk-…'}" autocomplete="off"></label>
+    <p id="set-msg" style="margin:0;font-size:13px;min-height:1.3em">${esc(S.setMsg||'')}</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">${AI.key?'<button type="button" class="btn" data-act="delkey">Remove the key</button>':''}<button type="button" class="btn" data-act="closeset">Close</button><button class="btn dark">Save</button></div>
+  </form></div>`;
 }
 /* ---------- page templates ---------- */
 // item forms: ['slot',x,y,w,ar,{r,frame,look}] ['text',x,y,w,fs,string,font,{al,caps,color,bg,r}] ['rect'|'line',x,y,w,ar,color] ['stk',name,x,y,w,r,{blend,op}] ['note',x,y,w,string,r]
@@ -809,8 +970,8 @@ async function fillSlotFile(slotId,file){
 /* ---------- editor ---------- */
 const sels=()=>S.multi.length?S.multi:(S.sel?[S.sel]:[]);
 const setSel=ids=>{S.multi=ids.length>1?ids:[];S.sel=ids[ids.length-1]||null};
-const RAIL=[['templates','Templates'],['paper','Paper'],['photos','Photos'],['text','Text'],['pieces','Pieces'],['shapes','Shapes'],['layers','Layers'],['research','Research']];
-const RICON={templates:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M10 10v10"/>',paper:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6"/>',photos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',pieces:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/>',shapes:'<rect x="3" y="3" width="10" height="10"/><circle cx="16" cy="16" r="5"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',research:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'};
+const RAIL=[['magpie','Magpie'],['templates','Templates'],['paper','Paper'],['photos','Photos'],['text','Text'],['pieces','Pieces'],['shapes','Shapes'],['layers','Layers'],['research','Research']];
+const RICON={magpie:'<path d="M4 20c2-8 6-13 15-15-1 8-5 13-12 14M9 15l-5 5M11 13h5M13 10h4"/>',templates:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M10 10v10"/>',paper:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6"/>',photos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',pieces:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/>',shapes:'<rect x="3" y="3" width="10" height="10"/><circle cx="16" cy="16" r="5"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',research:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'};
 const SHC=['#1d1b18','#fbfaf6','#f4f4f2','#8fc0e6','#b3261e','#23408e','#c9a227','#9ec2c0','#e8a3b0','#3f5a45'];
 const PGROUPS=[['Tape',/^tape/],['Paper scraps',/^scrap/],['Finds',/^(eph|find)/],['Stamps',/^stamp/]];
 const pieceName=p=>p.kind==='images'?(p.cut?'Cut-out':'Photo'):p.kind==='notes'?'Note: '+String(p.t).slice(0,22):p.kind==='texts'?String(p.t).slice(0,26):p.kind==='shapes'?({rect:'Rectangle',oval:'Oval',line:'Line'}[p.shape]||'Shape'):(STK[p.s]||['Piece'])[0];
@@ -831,6 +992,7 @@ function ctxBar(t){
 }
 function panel(t,st){
   const A=!!S.assets,tab=S.tab;
+  if(tab==='magpie')return magPanel(t);
   if(tab==='templates')return `<h3>Page templates</h3><p class="hintp">Pick one to add it as a new page. Then drop a photo onto each slot.</p>${TPL.map((tp,i)=>`<button class="tplb" data-act="tpl" data-v="${i}"><span class="tplv st-${st}"><span class="pgbg l"></span><span class="pgbg r"></span>${tplPreview(tp,t)}</span><b>${tp.n}</b><small>${tp.d}</small></button>`).join('')}`;
   if(tab==='paper')return `<h3>Paper</h3><div class="swg">${SKEYS.map(k=>`<button class="sw st-${k}" data-act="style" data-v="${k}" aria-pressed="${k===st&&!t.paper}"><b>${STYLES[k]}</b></button>`).join('')}</div>
     ${A?`<label class="tb wide" style="cursor:pointer">${t.paper?'Change your own paper':'Use your own paper'}<input type="file" accept="image/*" data-act="paper" hidden></label>`:''}${t.paper?'<button class="tb wide" data-act="nopaper">Remove your own paper</button>':''}
@@ -842,7 +1004,8 @@ function panel(t,st){
     <h3>Lettering</h3>${Object.entries(TFONT).map(([k,f])=>`<button class="tp" data-act="addtext" data-font="${k}" data-fs="3" data-w="26" style="font-family:${f[0]};font-weight:${f[2]||400};font-style:${f[3]||'normal'};font-size:22px">${f[1]}</button>`).join('')}
     <h3>Labels</h3><button class="tp" data-act="addtext" data-font="mono" data-bg="label" data-fs="1.8" data-w="18"><span style="background:#151515;color:#fff;padding:3px 10px;font:700 14px 'Space Mono',monospace;letter-spacing:.08em">LABEL TAPE</span></button><button class="tp" data-act="addtext" data-font="pen" data-bg="hi" data-fs="3" data-w="22"><span style="background:rgba(255,232,60,.85);color:#111;padding:0 8px;font:700 20px Caveat,cursive">Highlighter</span></button><button class="tp" data-act="addtext" data-font="type" data-bg="strip" data-fs="2" data-w="20"><span style="background:#f3efe4;color:#111;padding:3px 10px;font:14px 'Special Elite',monospace">Paper strip</span></button>
     <h3>Note</h3><form data-act="addnote" class="nform"><input class="pin" id="in-note" name="n" placeholder="Pin a note to the page…" autocomplete="off"><button class="tb">Pin</button></form>`;
-  if(tab==='pieces')return PGROUPS.map(([g,re])=>`<h3>${g}</h3><div class="grid3">${Object.entries(STK).filter(([n])=>re.test(n)).map(([n,[l]])=>`<button class="stk" data-act="addstk" data-v="${n}" title="${l}"><img src="${stickerURL(n)}" alt="${l}"></button>`).join('')}</div>`).join('');
+  if(tab==='pieces')return `<h3>This journal’s stickers</h3>${(t.pack||[]).length?`<div class="grid3">${t.pack.map(k=>`<button class="stk" data-act="addpack" data-v="${esc(k.id)}" title="${esc(k.name)}"><img src="${esc(src(k.id))}" alt="${esc(k.name)}"></button>`).join('')}</div>`:''}
+    ${AI.key?`<button class="tb wide acc" data-act="mkpack" ${S.packBusy?'disabled':''}>${S.packBusy||((t.pack||[]).length?'Make eight more':'Make a sticker pack for this journal')}</button><form data-act="onesticker" class="nform" style="margin-top:8px"><input class="pin" id="in-stk" name="q" placeholder="A sticker of…" autocomplete="off"><button class="tb" ${S.packBusy?'disabled':''}>Make</button></form>`:`<p class="hintp">${DESK?'Add your OpenAI key in Settings to have stickers, stamps and post-its made for this journal.':'Sticker making works in the desktop app.'}</p>${DESK?'<button class="tb wide" data-act="settings">Open Settings</button>':''}`}`+PGROUPS.map(([g,re])=>`<h3>${g}</h3><div class="grid3">${Object.entries(STK).filter(([n])=>re.test(n)).map(([n,[l]])=>`<button class="stk" data-act="addstk" data-v="${n}" title="${l}"><img src="${stickerURL(n)}" alt="${l}"></button>`).join('')}</div>`).join('');
   if(tab==='shapes')return `<h3>Shapes</h3><div class="grid3"><button class="stk" data-act="addshape" data-v="rect" title="Rectangle"><i style="width:60%;aspect-ratio:1.3;background:#e9e6df;display:block"></i></button><button class="stk" data-act="addshape" data-v="oval" title="Oval"><i style="width:60%;aspect-ratio:1;border-radius:50%;background:#e9e6df;display:block"></i></button><button class="stk" data-act="addshape" data-v="line" title="Line"><i style="width:70%;height:2px;background:#e9e6df;display:block"></i></button></div><p class="hintp">Pick a colour in the top bar. Pull the bottom handle to change a shape’s height.</p>`;
   if(tab==='layers'){const ps=pagePieces(t).sort((a,b)=>(b.z||1)-(a.z||1)),ids=sels();
     return `<h3>Layers on this page</h3>${ps.map(p=>`<div class="lay ${ids.includes(key(p))?'on':''}"><button class="ln" data-act="lsel" data-id="${esc(key(p))}">${esc(pieceName(p))}</button><button class="li" data-act="lup" data-id="${esc(key(p))}" title="Bring forward">↑</button><button class="li" data-act="ldown" data-id="${esc(key(p))}" title="Send back">↓</button><button class="li ${p.hide?'on':''}" data-act="lhide" data-id="${esc(key(p))}" title="${p.hide?'Show':'Hide'}">${p.hide?'show':'hide'}</button><button class="li ${p.lock?'on':''}" data-act="llock" data-id="${esc(key(p))}" title="${p.lock?'Unlock':'Lock'}">${p.lock?'locked':'lock'}</button></div>`).join('')||'<p class="hintp">Nothing on this page yet.</p>'}`}
@@ -935,8 +1098,12 @@ function modal(){
     <div class="cvpick"><button type="button" class="rb arrow" data-act="ncv" data-d="-1" aria-label="Previous cover">${ico('left')}</button><span class="book">${coverOf({id:'~new',title:document.getElementById('n-title')?.value||'Your title',shelf:document.getElementById('n-shelf')?.value||'other',created:Date.now(),cv:{kind:CK[S.ncv]}},order().length+1)}</span><button type="button" class="rb arrow" data-act="ncv" data-d="1" aria-label="Next cover">${ico('right')}</button></div><p class="cvname">${COVERS[CK[S.ncv]][0]} — ${S.ncv+1} of ${CK.length}</p>
     <label>What are you wondering about?<input class="field" id="n-title" name="title" required placeholder="e.g. The history of hats" autocomplete="off"></label>
     <label>Shelf (sets the paper; you can change it after)<select class="field" id="n-shelf" name="shelf">${SHELVES.map(s=>`<option value="${s.k}">${esc(s.n)}</option>`).join('')}</select></label>
+    <label>What is it about, in a sentence?<input class="field" id="n-about" name="about" placeholder="How hats went from everyday to rare, and who made them" autocomplete="off"></label>
+    <label>Three things, objects or motifs you picture<input class="field" id="n-motifs" name="motifs" placeholder="cloche hats, hat pins, a milliner’s wooden block" autocomplete="off"></label>
+    <label>Mood<select class="field" id="n-mood" name="mood"><option value="">No particular mood</option><option>soft and romantic</option><option>raw and archival</option><option>bold and graphic</option><option>cute and trashy</option><option>dark and moody</option><option>clean and minimal</option></select></label>
     <label>A first question (optional)<input class="field" id="n-q" name="q" placeholder="Why did everyone stop wearing hats?" autocomplete="off"></label>
-    <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="draft" id="n-draft" checked> Make a first draft of the page for me${S.sample?' (questions, notes and a layout)':' (a laid-out page to build on)'}</label>
+    <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="draft" id="n-draft" checked> ${S.sample?'Have Magpie research it and draft the first pages':'Lay out a first page for me'}</label>
+    ${AI.key?`<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="pack" id="n-pack"> Make a sticker pack for it (eight stickers, charged to your OpenAI key)</label>`:''}
     <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-act="closemodal">Cancel</button><button class="btn dark">Start the journal</button></div>
   </form></div>`;
 }
@@ -951,9 +1118,11 @@ function render(){
   if(!S.loaded)h=`<p class="status">${esc(S.err||'')}</p>`;
   else h=S.view==='page'?page():S.view==='log'?logbook():contents();
   if(S.modal)h+=modal();
-  const sc0=['#panel','#stage'].map(q=>{const e=document.querySelector(q);return e?[e.scrollTop,e.scrollLeft]:null});
+  if(S.settings)h+=settingsModal();
+  $('#b-set').hidden=!DESK;
+  const sc0=['#panel','#stage','#wall'].map(q=>{const e=document.querySelector(q);return e?[e.scrollTop,e.scrollLeft]:null});
   app.innerHTML=h;
-  ['#panel','#stage'].forEach((q,i)=>{const e=document.querySelector(q);if(e&&sc0[i]){e.scrollTop=sc0[i][0];e.scrollLeft=sc0[i][1]}});
+  ['#panel','#stage','#wall'].forEach((q,i)=>{const e=document.querySelector(q);if(e&&sc0[i]){e.scrollTop=sc0[i][0];e.scrollLeft=sc0[i][1]}});
   for(const id in keep){const el=document.getElementById(id);if(el&&el.value!==keep[id])el.value=keep[id]}
   if(aid){const el=document.getElementById(aid);if(el){el.focus({preventScroll:true});if(sel&&el.setSelectionRange)try{el.setSelectionRange(...sel)}catch(e){}}}
 }
@@ -1275,6 +1444,11 @@ async function draftPage(id){
 }
 
 /* ---------- events ---------- */
+let wallDrag=null;
+document.addEventListener('wheel',e=>{const w=e.target.closest?.('#wall');if(w&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){w.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+document.addEventListener('pointerdown',e=>{const w=e.target.closest?.('#wall');if(w&&e.button===0&&e.pointerType==='mouse')wallDrag={w,x:e.clientX,sl:w.scrollLeft,moved:false}});
+document.addEventListener('pointermove',e=>{if(!wallDrag)return;const dx=e.clientX-wallDrag.x;if(Math.abs(dx)>6){wallDrag.moved=true;wallDrag.w.classList.add('grab')}if(wallDrag.moved)wallDrag.w.scrollLeft=wallDrag.sl-dx});
+document.addEventListener('pointerup',()=>{if(!wallDrag)return;if(wallDrag.moved){swiped=true;setTimeout(()=>swiped=false,80)}wallDrag.w.classList.remove('grab');wallDrag=null});
 let swipeX=null,swiped=false;
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#shelf')){swipeX=e.clientX;swiped=false}});
 document.addEventListener('pointerup',e=>{if(swipeX==null)return;const dx=e.clientX-swipeX;swipeX=null;if(Math.abs(dx)>50){swiped=true;setTimeout(()=>swiped=false,60);const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(dx<0?1:-1);if(all[i]){S.fid=all[i].id;render()}}});
@@ -1306,18 +1480,22 @@ document.addEventListener('click',e=>{
   const a=el.dataset.act,id=el.dataset.id,t=S.topics[S.open];
   if(el.tagName==='INPUT'||el.tagName==='FORM'||el.tagName==='SELECT')return;
   if(a==='ncv'){S.ncv=(S.ncv+(+el.dataset.d)+CK.length)%CK.length;render();return}
+  if(a==='settings'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30);return}
+  if(a==='closeset'){if(e.target===el){S.settings=false;render()}return}
+  if(a==='delkey'){setKey('');localKit?.db.meta.set('openai','');S.setMsg='Key removed.';render();return}
   if(a==='closemodal'){if(e.target===el){S.modal=false;render()}return}
   if(a==='nav')go(el.dataset.v);
   else if(a==='open'){if(swiped)return;const bk=S.view==='contents'&&[...document.querySelectorAll('.book')].find(b=>b.dataset.id===id);
-    if(bk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.fid=id;bk.classList.add('opening');bk.closest('.shelfwrap').classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;go('page',id);const ap=$('#app');ap.classList.add('enter');setTimeout(()=>ap.classList.remove('enter'),600)},860)}else go('page',id)}
+    if(bk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.fid=id;const wl=$('#wall'),tr=wl&&wl.querySelector('.track');if(tr){const sl=wl.scrollLeft,bb=bk.getBoundingClientRect();tr.style.transform=`translateX(${-sl}px)`;bk.style.transformOrigin=`${(innerWidth/2-bb.left)/bb.width*100}% 40%`}bk.classList.add('opening');bk.closest('.shelfwrap').classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;go('page',id);const ap=$('#app');ap.classList.add('enter');setTimeout(()=>ap.classList.remove('enter'),600)},860)}else go('page',id)}
   else if(a==='focus'){if(swiped)return;S.fid=id;S.confirmDel=false;render()}
   else if(a==='step'){const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(+el.dataset.d);if(all[i]){S.fid=all[i].id;S.confirmDel=false;render()}}
-  else if(a==='covedit'){S.coverEdit=!S.coverEdit;S.confirmDel=false;render()}
-  else if(a==='shelfdel'){S.confirmDel=true;S.coverEdit=false;render()}
+  else if(a==='covedit'){if(id){S.fid=id;S.coverEdit=true}else S.coverEdit=false;S.confirmDel=false;render()}
+  else if(a==='wallgo'){const w=$('#wall');if(w)w.scrollBy({left:(+el.dataset.d)*Math.max(480,innerWidth*.55),behavior:'smooth'})}
+  else if(a==='shelfdel'){if(id)S.fid=id;S.confirmDel=true;S.coverEdit=false;render()}
   else if(a==='shelfdelyes'){const tid=S.fid;delete S.topics[tid];S.confirmDel=false;S.fid=null;render();S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
   else if(a==='cv'&&S.topics[S.fid]){const f=S.topics[S.fid];save(f.id,{cv:{...(f.cv||{}),[el.dataset.k]:el.dataset.v}})}
   else if(a==='cvstyle'&&S.topics[S.fid]){save(S.fid,{style:el.dataset.v,paper:''})}
-  else if(a==='new'){if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.modal=true;render();setTimeout(()=>$('#n-title')?.focus(),30)}
+  else if(a==='new'){if(swiped)return;if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.modal=true;render();setTimeout(()=>$('#n-title')?.focus(),30)}
   else if(a==='spark')spark();
   else if(a==='sparkx'){S.spark=null;render()}
   else if(a==='delcancel'){S.confirmDel=false;render()}
@@ -1332,6 +1510,12 @@ document.addEventListener('click',e=>{
   else if(a==='addtext'){const nid=uid(),d=el.dataset,sp=spot();addPiece('texts',{id:nid,t:'Type something',font:d.font||HFONT[styleOf(t)],color:TCOL[0],bg:d.bg||'',fs:+d.fs||3,x:sp.x,y:sp.y,w:+d.w||24,r:0});setTimeout(()=>{const s=scrapEl(nid);if(s)editText(s)},40)}
   else if(a==='addstk'){const nid=uid(),n=el.dataset.v,tape=n.startsWith('tape'),sp=spot();addPiece('stickers',{id:nid,s:n,x:sp.x,y:sp.y,w:(STKW[n]||(tape?22:n.startsWith('stamp')?24:36))/2,r:jit(nid+'r',tape?14:5)})}
   else if(a==='tpl')addTemplate(+el.dataset.v);
+  else if(a==='magpage')magPage(t.id,+el.dataset.i);
+  else if(a==='magall')(async()=>{for(let i=0;i<(t.magpie?.sections||[]).length;i++)await magPage(t.id,i)})();
+  else if(a==='magpin'){const sec=t.magpie?.sections?.[+el.dataset.i];if(sec){const add=sec.facts.map((f,k)=>({id:uid(),t:f,ts:Date.now(),by:'magpie',pg:S.pno,x:56+k*17,y:30+k*6,w:15,r:k?2:-2,z:700+k}));save(t.id,{notes:[...(t.notes||[]),...add]},'Pinned facts from Magpie')}}
+  else if(a==='magpinans'&&S.magAns){const nid=uid(),sp=spot();addPiece('notes',{id:nid,t:S.magAns.a,ts:Date.now(),by:'magpie',x:sp.x,y:sp.y,w:19,r:-1},'Pinned an answer from Magpie')}
+  else if(a==='mkpack')makeStickers(t.id);
+  else if(a==='addpack'){const nid=uid(),sp=spot();addPiece('images',{id:el.dataset.v,pid:nid,cut:true,frame:'none',x:sp.x,y:sp.y,w:9,r:jit(nid,8)})}
   else if(a==='addimg'&&S.sel&&pieceOf(t,S.sel)?.shape==='slot')fillSlot(S.sel,el.dataset.v);
   else if(a==='addimg'){const nid=uid(),sp=spot();addPiece('images',{id:el.dataset.v,pid:nid,x:sp.x,y:sp.y,w:15,r:jit(nid,3)})}
   else if(a==='addshape'){const nid=uid(),sh=el.dataset.v,sp=spot();addPiece('shapes',{id:nid,shape:sh,color:SHC[0],ar:sh==='line'?.012:sh==='oval'?1:.7,x:sp.x,y:sp.y,w:sh==='line'?24:14,r:0})}
@@ -1364,10 +1548,10 @@ document.addEventListener('click',e=>{
   else if(a==='deltopic'){const tid=t.id;delete S.topics[tid];S.fid=null;go('contents');S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('#cutm').hidden){$('#cutm').hidden=true;return}if(S.modal){S.modal=false;render();return}if(sels().length){setSel([]);render()}return}
+  if(e.key==='Escape'){if(!$('#cutm').hidden){$('#cutm').hidden=true;return}if(S.settings){S.settings=false;render();return}if(S.modal){S.modal=false;render();return}if(sels().length){setSel([]);render()}return}
   if(S.modal&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest('input,select')){S.ncv=(S.ncv+(e.key==='ArrowRight'?1:-1)+CK.length)%CK.length;render();return}
   if(e.key==='Enter'&&e.target.id==='f-title'){e.preventDefault();e.target.blur();return}
-  if(S.view==='contents'&&!S.modal&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(e.key==='ArrowRight'?1:-1);if(all[i]){S.fid=all[i].id;render()}return}
+  if(S.view==='contents'&&!S.modal&&!S.settings&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const w=$('#wall');if(w)w.scrollBy({left:(e.key==='ArrowRight'?1:-1)*420,behavior:'smooth'});return}
   if(e.target.closest('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]')||S.view!=='page'||!S.canWrite||!$('#cutm').hidden)return;
   const mod=e.metaKey||e.ctrlKey,kk=e.key.toLowerCase();
   if(mod&&kk==='z'){e.preventDefault();undoRedo(e.shiftKey);return}
@@ -1384,8 +1568,13 @@ document.addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,a=f.dataset.act,fd=new FormData(f),t=S.topics[S.open];
   const v=k=>String(fd.get(k)||'').trim();
   const clear=()=>f.querySelectorAll('input:not([type=file]),textarea').forEach(i=>i.value='');
-  if(a==='create'){const ti=v('title');if(!ti)return;const dr=fd.get('draft');S.modal=false;createTopic(ti,v('shelf'),v('q'),'',{cv:{kind:CK[S.ncv]}}).then(id=>{go('page',id);if(dr)draftPage(id)});return}
+  if(a==='create'){const ti=v('title');if(!ti)return;const dr=fd.get('draft');S.modal=false;const pk=fd.get('pack'),brief={about:v('about'),motifs:v('motifs'),mood:v('mood')};createTopic(ti,v('shelf'),v('q'),v('about'),{cv:{kind:CK[S.ncv]},brief}).then(async id=>{go('page',id);if(dr){if(S.sample){S.tab='magpie';await magResearch(id,ti,true)}else draftPage(id)}if(pk)makeStickers(id)});return}
+  if(a==='savekey'){const k=v('key');if(!k){S.settings=false;render();return}S.setMsg='Checking the key…';render();
+    fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+k}}).then(async r=>{if(!r.ok){S.setMsg='OpenAI didn’t accept that key.';render();return}setKey(k);await localKit?.db.meta.set('openai',k);S.setMsg='Saved. The key works.';render()}).catch(()=>{S.setMsg='Couldn’t reach OpenAI. Check your connection.';render()});return}
   if(!t)return;
+  if(a==='magres'){magResearch(t.id,v('q')||t.title,false);return}
+  if(a==='magask'){const q=v('q');clear();magAsk(t.id,q);return}
+  if(a==='onesticker'&&v('q')){const q=v('q');clear();makeStickers(t.id,q);return}
   if(a==='addq'&&v('q')){const q=v('q');clear();save(t.id,{questions:[...(t.questions||[]),{id:uid(),q,a:'',done:false}]},'New question: '+q)}
   if(a==='addnote'&&v('n')){const n=v('n'),nid=uid(),sp=spot();clear();addPiece('notes',{id:nid,t:n,ts:Date.now(),x:sp.x,y:sp.y,w:15,r:jit(nid+'r',4)},'Pinned a note')}
   if(a==='addlink'&&v('u')){let u=v('u');if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/^http:/i,'https:');const l=v('l');clear();save(t.id,{links:[...(t.links||[]),{id:uid(),url:u,label:l,type:v('ty')||'other'}]},'Shelved a '+(v('ty')||'link')+(l?': '+l:''))}
@@ -1419,6 +1608,7 @@ async function makeLocal(){
       set:async v=>{await op('topics','readwrite',s=>s.put(v,id));emit()},
       update:async v=>{const cur=await op('topics','readonly',s=>s.get(id))||{};await op('topics','readwrite',s=>s.put({...cur,...v},id));emit()},
       delete:async()=>{await op('topics','readwrite',s=>s.delete(id));emit()}}},
+    meta:{get:k=>op('blobs','readonly',st=>st.get('meta:'+k)),set:(k,val)=>op('blobs','readwrite',st=>st.put(val,'meta:'+k))},
     seeded:async()=>{const v=await op('blobs','readonly',s=>s.get('meta:seeded'));if(!v)await op('blobs','readwrite',s=>s.put(1,'meta:seeded'));return !!v}};
   const assets={local:true,
     upload:async blob=>{const id='local-'+uid()+uid();await op('blobs','readwrite',s=>s.put(blob,id));URLS[id]=URL.createObjectURL(blob);return{id}},
@@ -1428,7 +1618,7 @@ async function makeLocal(){
 let localKit=null;
 async function ensureUrls(){
   if(!localKit)return;const need=new Set();
-  Object.values(S.topics).forEach(t=>{[t.paper,t.cover,t.cv?.photo,...(t.images||[]).flatMap(m=>[m.id,m.orig])].forEach(id=>{if(id&&String(id).startsWith('local-')&&!URLS[id])need.add(id)})});
+  Object.values(S.topics).forEach(t=>{[t.paper,t.cover,t.cv?.photo,...(t.pack||[]).map(k=>k.id),...(t.images||[]).flatMap(m=>[m.id,m.orig])].forEach(id=>{if(id&&String(id).startsWith('local-')&&!URLS[id])need.add(id)})});
   if(!need.size)return;await Promise.all([...need].map(id=>localKit.assets.load(id).catch(()=>{})));render();
 }
 /* ---------- desktop app ---------- */
@@ -1462,11 +1652,12 @@ buildTextures().catch(()=>{});
   S.sample=sample;S.dl=dl;
   if(user){try{const c=await user.can('data.write');S.canWrite=c!==false}catch(e){}}
   try{localKit=await makeLocal()}catch(e){localKit=null}
+  if(DESK&&localKit){try{setKey(await localKit.db.meta.get('openai'))}catch(e){}}
   S.assets=assets||localKit?.assets||null;
   const startLocal=async why=>{
     if(!localKit){S.err='This browser is blocking storage, so the book can’t open here. Try the Claude desktop app or another browser.';render();return}
     S.db=localKit.db;S.assets=localKit.assets;S.canWrite=true;$('#mode').textContent='Saved on this computer';$('#mode').title=why||'';
-    S.db.collection('topics').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={id:d.id,...d.data()}});upgrade(m);if(!S.lock&&!drag)S.topics=m;S.loaded=true;render();ensureUrls()});
+    S.db.collection('topics').onSnapshot(snap=>{const m={};snap.docs.forEach(d=>{m[d.id]={id:d.id,...d.data()}});upgrade(m);if(PEND.n>0){for(const k in m)if(!S.topics[k])S.topics[k]=m[k];S.loaded=true;return}if(!S.lock&&!drag)S.topics=m;S.loaded=true;render();ensureUrls()});
   };
   if(!db){startLocal('No Claude account storage in this view');return}
   S.db=db;let fell=false;
