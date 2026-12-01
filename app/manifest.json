@@ -1,6 +1,6 @@
 {
- "version": "9216aaa6ae2a",
- "built": "2026-12-01 15:25 UTC",
+ "version": "8b50b9ff498c",
+ "built": "2026-12-01 15:33 UTC",
  "files": {
   "fonts.css": "edd44393e81763474dd1f9f97b687a7e2df21d08ba9019839fc609f311e29aec",
   "fonts/0652b7dc83cb.woff2": "68fd4b247dde89984ee835d99953d235e4927be2b1b732ad81173b519869cee8",
@@ -26,7 +26,7 @@
   "fonts/dc7c23a20218.woff2": "18c8e32ea1e572327d72c79493e5358187743f76c0ecbc58e0d3a51c57487741",
   "fonts/df899b7552f8.woff2": "af7cf6d2b897ec453acdcdacde4e9bcc8410718af5914de865b453e09f10eebc",
   "fonts/fa1a1a833ebe.woff2": "a8c4bd7cd7073180e740d2d83a616b5cb0845579b73207eeafeae8532e70c901",
-  "index.html": "553134adfa32c3027d1bdc0a5c8c3a269c54451777d477e82c30d523ce2e8b32",
+  "index.html": "f4ddbfea462e174b355fe33bc5a11d0bddbf7def2044d4b9d76b26221bf83ded",
   "tex/cover-file.webp": "ae92200f9036a9539bb21d7e30f03fd8cdd793e5bb74950bf26a9c692965b89d",
   "tex/cover-flight.webp": "27ad9a5cfa82363ded10854c5893fbb3e16efe7fda5ceddc8c539154a34fb99e",
   "tex/cover-folder.webp": "37dee6607e6d62400ae3cac81562fd6910ccf0f1c4f50f1a395830864e50e6e4",
