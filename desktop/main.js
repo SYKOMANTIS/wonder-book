@@ -53,7 +53,8 @@ async function checkForUpdate() {
   fs.writeFileSync(path.join(LIVE, 'current.json'), JSON.stringify({version: remote.version}));
   for (const d of fs.readdirSync(LIVE)) if (d !== remote.version && d !== 'current.json' && path.join(LIVE, d) !== activeDir) fs.rmSync(path.join(LIVE, d), {recursive: true, force: true});
   // Fresh launch: switch straight away. Otherwise the new version is used next time the app opens.
-  if (Date.now() - started < 20000 && win && !win.isDestroyed()) { activeDir = dest; win.webContents.reload(); }
+  // Only while the opening logo is still on screen. Later, the new version waits for the next launch, so nobody is interrupted.
+  if (Date.now() - started < 5000 && win && !win.isDestroyed()) { activeDir = dest; win.webContents.reload(); }
 }
 function create() {
   win = new BrowserWindow({width: 1440, height: 960, minWidth: 900, minHeight: 640, title: 'Scrappy', backgroundColor: '#c6c7cb',
