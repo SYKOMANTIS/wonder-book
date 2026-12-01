@@ -544,7 +544,7 @@ main:has(.wall){padding-left:0;padding-right:0}
 .wall{height:640px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none}
 .wall::-webkit-scrollbar{display:none}
 .wall.grab{cursor:grabbing}
-.track{display:flex;height:100%;width:max-content;padding-left:9vw}
+.track{display:flex;height:100%;width:max-content;padding-left:6vw}
 .wcol{flex:none;height:100%;position:relative}
 .wobj{position:absolute;transform:rotate(var(--r,0deg));filter:drop-shadow(0 5px 5px rgba(0,0,0,.2));pointer-events:none}
 .intro .wobj{animation:decin .7s cubic-bezier(.2,.8,.2,1) both}
@@ -752,20 +752,20 @@ const INTER=[
  [['eph-stamp',62,262,-4]],
  [['scrap-flowers',92,206,3]],
  [['tape-smiley',170,470,-5]]];
-const JY=[70,116,52,132,88,60];
+const JY=[90];
 function wallObjs(k,delay){
-  const set=INTER[k%INTER.length],w=Math.max(...set.map(o=>o[1]))+((k*37)%70)+90;
+  const set=INTER[k%INTER.length],w=Math.max(...set.map(o=>o[1]))+((k*23)%26)+22;
   return `<div class="wcol" style="width:${w}px">${set.map(([n,sz,y,r],j)=>`<img class="wobj" src="tex/${n}.webp" alt="" style="width:${sz}px;top:${y}px;left:${((k*29+j*41)%Math.max(1,w-sz))}px;--r:${r}deg;animation-delay:${delay+j*90}ms">`).join('')}</div>`;
 }
 function contents(){
   const all=order(),W=S.canWrite,items=shelfItems();
   const real=S.fid&&S.topics[S.fid]?S.topics[S.fid]:null,sp=S.spark,cv=real?.cv||{};
   const kindOf=(t,i)=>COVERS[t.cv?.kind]?t.cv.kind:CK[i%CK.length],kind=real?kindOf(real,all.findIndex(x=>x.id===real.id)):'';
-  let h=`<div class="wcol wtext" style="width:230px"><p><b>[scrappy] library</b>${plural(all.length,'journal')}<br>${all.reduce((n,t)=>n+pageCount(t),0)} pages<br>${dots(Date.now())}</p></div>`,k=0;
+  let h=`<div class="wcol wtext" style="width:170px"><p><b>[scrappy] library</b>${plural(all.length,'journal')}<br>${all.reduce((n,t)=>n+pageCount(t),0)} pages<br>${dots(Date.now())}</p></div>`,k=0;
   items.forEach((t,i)=>{
     const r=S.topics[t.id],y=JY[i%JY.length];
     h+=wallObjs(k++,i*120);
-    h+=`<div class="wcol wj" style="width:${380+((i*61)%90)}px"><button class="book ${r?'':'blank'}" style="top:${y}px" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
+    h+=`<div class="wcol wj" style="width:332px"><button class="book ${r?'':'blank'}" style="top:${y}px" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
       <div class="cap" style="top:${y+418}px"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank'}<small>${r?`${plural(pageCount(r),'page')} — ${esc(STEPS[r.status||0][0])} — ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
       ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`;
     if(i%2===1)h+=wallObjs(k++,i*120+60);
