@@ -658,9 +658,11 @@ main:has(.libr){padding-top:0;padding-bottom:0}
 .wz .dot{border-color:rgba(0,0,0,.4)}.wz .dot.on{outline:2px solid #161617;outline-offset:2px}
 @media(max-width:820px){.cvbig{grid-template-columns:minmax(0,1fr)}}
 /* every journal at once: three to a row, equal gaps, objects only inside the gaps */
-.libr{--jw:clamp(150px,calc((100vh - 372px)*.377),236px);--gw:calc(var(--jw)*.44);justify-content:flex-start;padding-top:max(8px,calc((100vh - 86px - (var(--jw)*2.652 + 260px))/2))}
-.lgrid{display:flex;flex-direction:column;gap:30px;align-items:center;perspective:1800px}
-.lrow{display:flex;justify-content:center;align-items:flex-start}
+.libr{--jw:clamp(130px,calc((100vw - 170px)/8.2),min(270px,calc((100vh - 330px)*.754)));--gw:calc(var(--jw)*.44);max-width:calc(100vw - 96px);justify-content:center;padding-bottom:6vh}
+body:has(.libr) .bar .in{max-width:calc(100vw - 96px)}
+.lgrid{overflow-x:auto;overflow-y:visible;scrollbar-width:thin;padding:16px 24px 18px;perspective:1800px}
+.lrow{display:flex;align-items:flex-start;width:max-content;margin:0 auto}
+.libr.zoom .lgrid{overflow:visible}
 .lgrid .lj{width:var(--jw);flex:none}
 .lgrid .book{position:relative;left:auto;top:auto;margin:0;width:var(--jw);display:block;transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 12px 10px rgba(0,0,0,.24))}
 .lgrid .book:hover{transform:translateY(-5px)}
@@ -883,7 +885,7 @@ function contents(){
       ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb on">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`};
   const gap=g=>`<div class="lgap">${GAPS[g%GAPS.length].map(([n,sz,y,r],j)=>`<img class="gobj" src="tex/${n}.webp" alt="" style="width:${sz}%;top:${y}%;--r:${r}deg;animation-delay:${100+g*60+j*80}ms">`).join('')}</div>`;
   let rows='',g=0;
-  for(let a=0;a<items.length;a+=3){const row=items.slice(a,a+3);rows+=`<div class="lrow">${row.map((t,j)=>cell(t,a+j)+(j<row.length-1?gap(g++):'')).join('')}</div>`}
+  rows=`<div class="lrow">${items.map((t,j)=>cell(t,j)+(j<items.length-1?gap(g++):'')).join('')}</div>`;
   const pick=(k2,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k2}" data-v="${v}">${l}</button>`;
   return `<div class="libr">
     <div class="libhead"><b>[scrappy] library</b><span>${plural(all.length,'journal')} / ${plural(all.reduce((n,t)=>n+pageCount(t),0),'page')}</span></div>
