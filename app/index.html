@@ -495,12 +495,12 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .ptape{position:absolute;left:8%;right:8%;top:-7%;aspect-ratio:700/141;background:url(tex/tape-clear.webp) center/100% 100%;transform:rotate(var(--tr,0deg));opacity:.85;filter:saturate(.25) brightness(1.18)}
 .shelfwrap.zoom .cards{opacity:0;transition:opacity .25s}
 @media(max-width:900px){.cards{display:none}.book{--tx:calc(var(--o)*370px)!important}}
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#c3c4c8 55%,#b3b4b9 100%);animation:splashout .7s 2.1s forwards;pointer-events:none}
-#splash b{font:600 34px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#161617;opacity:0;animation:logoin 2.1s ease forwards}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#c3c4c8 55%,#b3b4b9 100%);animation:splashout 1s 3.6s forwards;pointer-events:none}
+#splash b{font:600 34px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#161617;opacity:0;animation:logoin 3.6s ease forwards}
 #splash b small{display:block;font:500 10px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;text-align:center;color:#5f6065}
-@keyframes logoin{0%{opacity:0;transform:translateY(4px)}35%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+@keyframes logoin{0%{opacity:0}38%{opacity:1}68%{opacity:1}100%{opacity:0}}
 @keyframes splashout{to{opacity:0;visibility:hidden}}
-#app{animation:appin .9s 2.2s both}
+#app{animation:appin 1.1s 3.7s both}
 @keyframes appin{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){#splash{display:none}#app{animation:none}}
 .cvpick{display:flex;align-items:center;justify-content:center;gap:14px;height:270px}
@@ -578,7 +578,7 @@ main:has(.wall){padding-left:0;padding-right:0}
   <button class="btn" data-act="settings" id="b-set" hidden>Settings</button>
   <button class="btn dark" data-act="new" id="b-new">New journal</button>
 </div></header>
-<div id="splash"><b>[scrappy]<small>a book for curiosities</small></b></div>
+<div id="splash"><b>[scrappy]</b></div>
 <main id="app" class="band"><p class="status"></p></main>
 <div id="cutm" class="modal" hidden><div class="cutbox">
   <h2>Cut out</h2>
@@ -1639,7 +1639,7 @@ async function setupDesktop(desktop){
 function upgrade(m){for(const id in m){const g=migrate(m[id]);if(!g)continue;m[id]={...m[id],...g};if(S.canWrite&&S.db&&!upgrade.done[id]){upgrade.done[id]=1;S.db.doc('topics/'+id).update(g).catch(()=>{})}}}
 upgrade.done={};
 
-setTimeout(()=>document.getElementById('splash')?.remove(),3000);
+setTimeout(()=>document.getElementById('splash')?.remove(),4800);
 
 /* ---------- boot ---------- */
 render();
