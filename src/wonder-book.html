@@ -494,7 +494,7 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .ptape{position:absolute;left:8%;right:8%;top:-7%;aspect-ratio:700/141;background:url(tex/tape-clear.webp) center/100% 100%;transform:rotate(var(--tr,0deg));opacity:.85;filter:saturate(.25) brightness(1.18)}
 .shelfwrap.zoom .cards{opacity:0;transition:opacity .25s}
 @media(max-width:900px){.cards{display:none}.book{--tx:calc(var(--o)*370px)!important}}
-#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#c3c4c8 55%,#b3b4b9 100%);animation:splashout 1s 3.6s forwards;pointer-events:none}
+#splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#d2d3d6 radial-gradient(ellipse 120% 100% at 50% 30%,#dadbde 0%,#d0d1d4 60%,#c4c5c9 100%);animation:splashout 1s 3.6s forwards;pointer-events:none}
 #splash b{font:600 34px/1 'Inter Tight',sans-serif;letter-spacing:-.03em;color:#161617;opacity:0;animation:logoin 3.6s ease forwards}
 #splash b small{display:block;font:500 10px 'Inter Tight',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;text-align:center;color:#5f6065}
 @keyframes logoin{0%{opacity:0}38%{opacity:1}68%{opacity:1}100%{opacity:0}}
@@ -537,7 +537,8 @@ body{background:#c6c7cb radial-gradient(ellipse 110% 90% at 50% 35%,#d2d3d7 0%,#
 .msrc{display:block;color:#9ec1ff;font-size:12px;margin:5px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---------- the library as one long wall ---------- */
 main:has(.wall){padding-left:0;padding-right:0}
-.shelfwrap:has(.wall){max-width:none}
+.shelfwrap:has(.wall){max-width:none;min-height:calc(100vh - 96px);display:flex;flex-direction:column;justify-content:center}
+.shelfwrap:has(.wall) .wall{flex:none}
 .logo{font:400 15px/1 'Space Mono',monospace;letter-spacing:0}
 #splash b{font:400 24px/1 'Space Mono',monospace;letter-spacing:0}
 .wall{height:640px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;user-select:none}
@@ -565,6 +566,82 @@ main:has(.wall){padding-left:0;padding-right:0}
 .shelfwrap.zoom .wj:has(.opening){z-index:60}
 .covpanel.float{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:45;max-height:60vh;overflow:auto}
 .rbtns{margin-top:6px}
+.wz{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;background:#d2d3d6 radial-gradient(ellipse 120% 100% at 50% 30%,#dadbde 0%,#d0d1d4 60%,#c4c5c9 100%);overflow:auto;animation:appin .35s both}
+.wzf{width:min(760px,100%);display:flex;flex-direction:column;gap:22px;color:#161617}
+.wzn{font:400 12px 'Space Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#5f6065}
+.wzq{font:500 clamp(34px,5vw,58px)/1.02 'Inter Tight',sans-serif;letter-spacing:-.035em;margin:0}
+.wzin{background:none;border:0;border-bottom:1.5px solid #161617;font:400 22px 'Space Mono',monospace;padding:10px 0;color:#161617;width:100%}
+.wzin:focus{outline:none;border-bottom-width:3px}
+.wzin::placeholder{color:#8b8c91}
+.wzopts{display:flex;flex-wrap:wrap;gap:10px}
+.wzopts.col{flex-direction:column}
+.wzo{background:none;border:1.5px solid #161617;border-radius:99px;padding:10px 18px;font:400 14px 'Space Mono',monospace;cursor:pointer;color:#161617}
+.wzo:hover,.wzo.on{background:#161617;color:#ece9e2}
+.wzc{display:flex;gap:14px;align-items:flex-start;text-align:left;background:rgba(255,255,255,.35);border:1.5px solid #161617;border-radius:14px;padding:16px 18px;cursor:pointer;color:#161617;font:400 14px/1.45 'Inter Tight',sans-serif}
+button.wzc:hover{background:#161617;color:#ece9e2}
+.wzc b{display:block;font:400 14px 'Space Mono',monospace;margin-bottom:3px}
+.wzc input{margin-top:3px;width:18px;height:18px;accent-color:#161617}
+.wzb{display:flex;gap:10px;align-items:center;margin-top:6px}
+.wz .cvpick{height:300px}.wz .cvpick .book{width:210px}
+.wz .cvname{text-align:center}
+.hg{display:inline-block;height:1.7em;vertical-align:-.51em;overflow:visible}
+.hg path{fill:none;stroke:currentColor;stroke-width:.04;stroke-linecap:round;stroke-linejoin:round}
+.hw{white-space:nowrap}.hsp{display:inline-block;width:.42em}.hf{font-family:'Reenie Beanie',cursive}
+.k-text .body.mine{line-height:1.5}
+.tp .mine{display:block;line-height:1.5}
+/* post-modern type in the designer: mono labels in brackets-and-slashes style, plain sans for controls */
+.panel h3{font:400 11px 'Space Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#b4b1aa;display:flex;gap:8px;align-items:center}
+.panel h3::before{content:"//";color:#6d6b66}
+.rail button{font:400 10px 'Space Mono',monospace;letter-spacing:.04em;text-transform:lowercase}
+.edtitle{font:400 15px 'Space Mono',monospace;letter-spacing:0}
+.ed .lab{font:400 10.5px 'Space Mono',monospace;letter-spacing:.05em;text-transform:lowercase}
+.hintp{font:400 11px/1.55 'Space Mono',monospace}
+.tb,.ib{font:500 13px 'Inter Tight',sans-serif;letter-spacing:-.005em}
+.tplb b{font:400 11px 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.pager{font:400 11px 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.msec b{font:500 15px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.cap,.wtext p{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.05em}
+.cap small{font-size:9.5px}
+.tabs button{font:400 12px 'Space Mono',monospace;letter-spacing:.04em;text-transform:lowercase}
+#mode,#ver{font:400 10px 'Space Mono',monospace!important;letter-spacing:.06em;text-transform:uppercase}
+/* ---------- library: tight centred column, two journals in the middle ---------- */
+body{background:#d2d3d6 radial-gradient(ellipse 120% 100% at 50% 30%,#dadbde 0%,#d0d1d4 60%,#c4c5c9 100%) fixed}
+body:has(.libr) .bar .in{max-width:980px}
+body:has(.libr) .bar{padding-top:22px}
+.bar .btn{min-height:30px;padding:4px 11px;font:500 12px 'Inter Tight',sans-serif;border-radius:5px}
+#b-spark{border-color:rgba(0,0,0,.45)}
+.bar .btn.dark{background:#161617;color:#f1efea;border-color:#161617}
+#b-set{background:transparent;color:var(--ink);border-color:rgba(0,0,0,.25)}
+.tabs button{padding:5px 10px;border-radius:5px;font:400 12px 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none}
+main:has(.libr){padding-top:0;padding-bottom:0}
+.libr{max-width:980px;margin:0 auto;min-height:calc(100vh - 86px);display:flex;flex-direction:column;justify-content:center;padding-bottom:2vh}
+.libhead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(0,0,0,.28);padding:0 0 9px;margin-bottom:26px}
+.libhead b{font:700 12px 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase}
+.libhead span{font:400 11.5px 'Inter Tight',sans-serif;color:var(--dim)}
+.pair{position:relative;display:flex;justify-content:center;gap:86px;perspective:1800px;animation:appin .45s both}
+.lj{width:300px;flex:none}
+.pair .book{position:relative;left:auto;top:auto;margin:0;width:300px;display:block;transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 14px 12px rgba(0,0,0,.24))}
+.pair .book:hover{transform:translateY(-5px)}
+.pair .book.blank{opacity:.8}
+.pair .book.opening{transform:scale(1.9)!important;transition:transform .8s cubic-bezier(.5,0,.3,1);z-index:60}
+.pair .cap{position:static;margin:20px 0 0;width:auto;text-align:center;font:400 11px/1.5 'Space Mono',monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--ink)}
+.pair .cap b{font-weight:700;margin-right:9px}
+.pair .cap small{display:block;font:400 11.5px 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none;color:var(--dim);margin-top:3px}
+.pair .capb{justify-content:center;font:400 11px 'Inter Tight',sans-serif;letter-spacing:0;text-transform:none;margin-top:6px}
+.pair .capb.on,.lj:hover .capb,.lj:focus-within .capb{opacity:1}
+.pobj{position:absolute;transform:rotate(var(--r,0deg));filter:drop-shadow(0 5px 5px rgba(0,0,0,.22));pointer-events:none;z-index:12;animation:decin .6s cubic-bezier(.2,.8,.2,1) both}
+.libnav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:26px}
+.pgpill{display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(0,0,0,.3);border-radius:99px;padding:3px 5px;font:400 11px 'Space Mono',monospace;letter-spacing:.06em;color:var(--ink)}
+.pgpill span{padding:0 10px}
+.pgpill button,.plus{width:26px;height:26px;border-radius:50%;border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center;padding:0}
+.pgpill button svg,.plus svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pgpill button:hover{background:rgba(0,0,0,.08)}
+.pgpill button:disabled{opacity:.25;cursor:default;background:none}
+.plus{width:30px;height:30px;background:#161617;color:#f1efea}
+.plus:hover{background:#333}
+.shelfwrap.zoom .pobj,.libr.zoom .pobj,.libr.zoom .cap,.libr.zoom .libhead,.libr.zoom .libnav,.libr.zoom .lj:not(:has(.opening)){opacity:0;transition:opacity .25s}
+.libr.zoom{animation:fadeout .25s .62s forwards}
+@media(max-width:760px){.pair{gap:24px}.lj,.pair .book{width:42vw}.pobj{display:none}}
 </style>
 
 <header class="bar band"><div class="in">
@@ -585,6 +662,14 @@ main:has(.wall){padding-left:0;padding-right:0}
   <div class="cutstage"><canvas id="cutc"></canvas></div>
   <p id="cut-hint"></p>
   <div class="cutrow" style="justify-content:flex-end"><button class="btn" id="cut-cancel">Cancel</button><button class="btn dark" id="cut-ok">Use this cut-out</button></div>
+</div></div>
+<div id="handm" class="modal" hidden><div class="cutbox" style="width:min(560px,100%)">
+  <h2>Your handwriting</h2>
+  <p id="hand-n" style="margin:0;font-size:13px;color:var(--dim)"></p>
+  <p style="margin:0;font-size:14px">Write <b id="hand-ch" style="font-size:20px"></b> in the box, sitting on the lower line. Use a mouse, trackpad, or a pen tablet.</p>
+  <div class="cutstage" style="background:#f6f5f1"><canvas id="handc" width="420" height="420" style="width:min(420px,100%);touch-action:none;cursor:crosshair;display:block"></canvas></div>
+  <div class="cutrow"><button class="btn small" id="hand-undo">Undo stroke</button><button class="btn small" id="hand-clear">Clear</button><span class="sp"></span><button class="btn small" id="hand-back">Back</button><button class="btn small dark" id="hand-next">Next</button></div>
+  <div class="cutrow" style="justify-content:flex-end"><span style="font-size:12px;color:var(--dim);flex:1">Leave a box empty to skip that character. You can stop and save at any point.</span><button class="btn" id="hand-cancel">Cancel</button><button class="btn dark" id="hand-done">Save my handwriting</button></div>
 </div></div>
 <div id="toast" class="toast" hidden></div>
 
@@ -611,12 +696,12 @@ const STEPS=[['Curious','a spark'],['Exploring','reading around'],['Deep dive','
 const NUM=['one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const KICK={script:()=>'A Wonder Book production',editorial:(t,n)=>`Wonder Book — Vol. 1 — Entry ${n}`,zine:(t,n)=>`No. ${String(n).padStart(2,'0')} / ${shelf(t.shelf).n}`,xerox:(t,n)=>`${String(n).padStart(2,'0')} ${shelf(t.shelf).n} — ${new Date(t.created||Date.now()).getFullYear()}`,notebook:t=>fmtL(t.created||Date.now()),gallery:t=>shelf(t.shelf).n,journal:t=>'Field notes, begun '+fmtL(t.created||Date.now()),atlas:(t,n)=>'Chapter '+(NUM[n-1]||n)};
 const SPARKS=['The language of flowers in Victorian bouquets','How indigo dye changed the world','Medieval bestiaries','The secret history of buttons','Japanese boro mending','Egyptian faience and the colour blue','Corsets through the centuries','Norse myths of Yggdrasil','Bird nests as architecture','Elsa Schiaparelli and surrealist fashion','Lace-making towns of Flanders','Minoan frescoes','Raku firing','Moths, silk and the silkworm'];
-const TFONT={sans:["'Inter Tight',sans-serif",'Plain sans',400],type:["'Special Elite',monospace",'Typewriter'],courier:["'Courier Prime',monospace",'Courier',700],mono:["'Space Mono',monospace",'Mono',700],hand:["'Reenie Beanie',cursive",'Scrawl'],pen:["'Caveat',cursive",'Pen',700],serif:["'EB Garamond',serif",'Italic serif',400,'italic'],display:["'Instrument Serif',serif",'Display serif'],bold:["'Inter Tight',sans-serif",'Bold sans',800]};
+const TFONT={mine:["'Reenie Beanie',cursive",'My handwriting'],sans:["'Inter Tight',sans-serif",'Plain sans',400],type:["'Special Elite',monospace",'Typewriter'],courier:["'Courier Prime',monospace",'Courier',700],mono:["'Space Mono',monospace",'Mono',700],hand:["'Reenie Beanie',cursive",'Scrawl'],pen:["'Caveat',cursive",'Pen',700],serif:["'EB Garamond',serif",'Italic serif',400,'italic'],display:["'Instrument Serif',serif",'Display serif'],bold:["'Inter Tight',sans-serif",'Bold sans',800]};
 const TCOL=['#1d1b18','#b3261e','#23408e','#5b4a8a','#6b6b6b','#ffffff'];
 const KINDS=['images','notes','texts','stickers','shapes'];
 const UK=['images','notes','texts','stickers','shapes','style','paper','pcount'],UD={images:[],notes:[],texts:[],stickers:[],shapes:[],style:'',paper:'',pcount:1};
 
-const S={topics:{},view:'contents',open:null,sel:null,pno:0,fid:null,multi:[],ncv:0,magBusy:'',magAns:null,packBusy:'',settings:false,setMsg:'',tab:'templates',zoom:1,undo:{},redo:{},clip:[],undoing:false,coverEdit:false,confirmPg:false,loaded:false,err:'',db:null,assets:null,sample:null,dl:null,canWrite:true,hole:{},holeBusy:false,holeAdded:{},editA:null,stream:{},askBusy:{},confirmDel:false,modal:false,spark:null,sparkBusy:false,uploading:0,lock:false,dirty:false};
+const S={topics:{},view:'contents',open:null,sel:null,pno:0,fid:null,multi:[],ncv:0,wz:{step:0},welcome:false,magBusy:'',magAns:null,packBusy:'',settings:false,setMsg:'',tab:'templates',zoom:1,undo:{},redo:{},clip:[],undoing:false,coverEdit:false,confirmPg:false,loaded:false,err:'',db:null,assets:null,sample:null,dl:null,canWrite:true,hole:{},holeBusy:false,holeAdded:{},editA:null,stream:{},askBusy:{},confirmDel:false,modal:false,spark:null,sparkBusy:false,uploading:0,lock:false,dirty:false};
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3600)}
 const shelfItems=()=>{const all=order();return [...all,...Array.from({length:S.canWrite?Math.max(1,5-all.length):0},(_,i)=>({id:'~blank'+i}))]};
 const order=()=>Object.values(S.topics).sort((a,b)=>(a.created||0)-(b.created||0));
@@ -737,47 +822,29 @@ function coverOf(t,num){
   }
   return `<span class="cov k-${kind}"><span class="inside st-${st} pp"></span><span class="front">${body}</span></span>`;
 }
-// The library is one long wall. Between the journals sit single objects, each placed by hand: [piece, width px, top px, tilt]
-const INTER=[
- [['find-rose',104,96,-4]],
- [['tape-cream',112,132,-13],['eph-stamp',66,402,6]],
- [['eph-pass',190,250,-86]],
- [['find-eucalyptus',118,236,5]],
- [['eph-ticket',118,104,8],['tape-clear',104,486,3]],
- [['find-pansy',128,318,-6]],
- [['eph-feather',170,210,-64]],
- [['find-grass',104,330,4],['tape-pink',92,84,-21]],
- [['find-fernleaf',138,112,3]],
- [['eph-stamp',62,262,-4]],
- [['scrap-flowers',92,206,3]],
- [['tape-smiley',150,300,-78]]];
-const JY=[90];
-function wallObjs(k,delay){
-  const set=INTER[k%INTER.length],w=168;
-  return `<div class="wcol" style="width:${w}px">${set.map(([n,sz,y,r],j)=>`<img class="wobj" src="tex/${n}.webp" alt="" style="width:${sz}px;top:${y}px;left:${Math.round((w-sz)/2+((k*29+j*41)%25)-12)}px;--r:${r}deg;animation-delay:${delay+j*90}ms">`).join('')}</div>`;
-}
+// The library shows two journals at a time, bang in the middle, with a few objects laid over and between them.
+// Each arrangement: [piece, width px, x from the centre of the pair, top px, tilt]
+const PAIRS=[
+ [['find-rose',96,-372,150,9],['tape-cream',78,-36,34,-13],['eph-stamp',58,-30,292,6]],
+ [['eph-pass',150,-70,150,-86],['find-eucalyptus',104,290,150,6],['tape-clear',84,-40,372,4]],
+ [['eph-ticket',92,-388,28,-9],['find-pansy',104,-52,196,-5],['tape-smiley',128,268,318,-80]],
+ [['find-fernleaf',112,-58,36,4],['eph-feather',150,-398,214,-62],['eph-stamp',56,300,300,-5]],
+ [['find-grass',88,-44,210,5],['tape-pink',76,-384,60,-22],['scrap-flowers',78,300,96,4]]];
 function contents(){
-  const all=order(),W=S.canWrite,items=shelfItems();
+  const all=order(),W=S.canWrite,items=shelfItems(),pages=Math.ceil(items.length/2);
+  S.wp=Math.max(0,Math.min(pages-1,S.wp||0));
   const real=S.fid&&S.topics[S.fid]?S.topics[S.fid]:null,sp=S.spark,cv=real?.cv||{};
   const kindOf=(t,i)=>COVERS[t.cv?.kind]?t.cv.kind:CK[i%CK.length],kind=real?kindOf(real,all.findIndex(x=>x.id===real.id)):'';
-  let h=`<div class="wcol wtext" style="width:170px"><p><b>[scrappy] library</b>${plural(all.length,'journal')}<br>${all.reduce((n,t)=>n+pageCount(t),0)} pages<br>${dots(Date.now())}</p></div>`,k=0;
-  items.forEach((t,i)=>{
-    const r=S.topics[t.id],y=JY[i%JY.length];
-    h+=wallObjs(k++,i*120);
-    h+=`<div class="wcol wj" style="width:332px"><button class="book ${r?'':'blank'}" style="top:${y}px" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
-      <div class="cap" style="top:${y+418}px"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank'}<small>${r?`${plural(pageCount(r),'page')} — ${esc(STEPS[r.status||0][0])} — ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
-      ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`;
-  });
-  h+=wallObjs(k++,0)+`<div class="wcol" style="width:18vw"></div>`;
+  const pair=items.slice(S.wp*2,S.wp*2+2),lay=PAIRS[S.wp%PAIRS.length];
+  const books=pair.map((t,j)=>{const i=S.wp*2+j,r=S.topics[t.id];
+    return `<div class="lj"><button class="book ${r?'':'blank'}" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
+      <div class="cap"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank journal'}<small>${r?`${plural(pageCount(r),'page')} · ${esc(STEPS[r.status||0][0])} · ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
+      ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb on">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`}).join('');
   const pick=(k2,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k2}" data-v="${v}">${l}</button>`;
-  const intro=S.wallSeen?'':'intro';S.wallSeen=true;
-  return `<div class="shelfwrap ${intro}">
-    <div class="wall" id="wall"><div class="track">${h}</div></div>
-    <div class="rbtns">
-      <button class="rb arrow" data-act="wallgo" data-d="-1" aria-label="Scroll back">${ico('left')}</button>
-      ${W?`<button class="rb" data-act="new" aria-label="New journal" title="New journal">${ico('plus')}</button>`:''}
-      <button class="rb arrow" data-act="wallgo" data-d="1" aria-label="Scroll on">${ico('right')}</button>
-    </div>
+  return `<div class="libr">
+    <div class="libhead"><b>[scrappy] library</b><span>${plural(all.length,'journal')} / ${plural(all.reduce((n,t)=>n+pageCount(t),0),'page')}</span></div>
+    <div class="pair" id="pair" data-p="${S.wp}">${books}${lay.map(([n,sz,x,y,r],j)=>`<img class="pobj" src="tex/${n}.webp" alt="" style="width:${sz}px;left:calc(50% + ${x}px);top:${y}px;--r:${r}deg;animation-delay:${120+j*90}ms">`).join('')}</div>
+    <div class="libnav"><span class="pgpill"><button data-act="libgo" data-d="-1" aria-label="Previous journals" ${S.wp?'':'disabled'}>${ico('left')}</button><span>${String(S.wp*2+1).padStart(2,'0')} / ${String(items.length).padStart(2,'0')}</span><button data-act="libgo" data-d="1" aria-label="Next journals" ${S.wp<pages-1?'':'disabled'}>${ico('right')}</button></span>${W?`<button class="plus" data-act="new" aria-label="New journal" title="New journal">${ico('plus')}</button>`:''}</div>
     ${S.coverEdit&&real&&W?`<div class="covpanel float">
       <div class="row"><b>Cover of “${esc(real.title)}”</b><span class="sp" style="flex:1"></span><button class="lnk" data-act="covedit">Done</button></div>
       <div class="row"><span class="cl">Cover</span>${CK.map(c=>pick('kind',c,kind,COVERS[c][0])).join('')}</div>
@@ -785,7 +852,7 @@ function contents(){
       <div class="row"><span class="cl">Sheet</span>${Object.entries(BASES).map(([c,[l]])=>pick('base',c,cv.base||'stars',l)).join('')}</div>
       <div class="row"><span class="cl">Top paper</span>${Object.entries(SHEETS).map(([c,[l]])=>pick('sheet',c,cv.sheet||'blue',l)).join('')}</div>
       <div class="row"><span class="cl">Held by</span>${Object.entries(CLIPS).map(([c,[l]])=>pick('clip',c,cv.clip||'both',l)).join('')}</div>
-      <div class="row"><span class="cl">Lettering</span><select data-cvfont aria-label="Lettering">${Object.entries(TFONT).map(([c,v])=>`<option value="${c}" ${(cv.font||'display')===c?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:''}
+      <div class="row"><span class="cl">Lettering</span><select data-cvfont aria-label="Lettering">${Object.entries(TFONT).filter(([c])=>c!=='mine').map(([c,v])=>`<option value="${c}" ${(cv.font||'display')===c?'selected':''}>${v[1]}</option>`).join('')}</select></div>`:''}
       <div class="row"><span class="cl">Title</span><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-cvtitle ${cv.title===false?'':'checked'}> Show the title</label></div>
       <div class="row"><span class="cl">Photo</span>${(real.images||[]).slice(0,10).map(m=>`<button class="cthumb ${cv.photo===m.id?'on':''}" style="background-image:url(${esc(src(m.id))})" data-act="cv" data-k="photo" data-v="${esc(m.id)}" aria-label="Use this image"></button>`).join('')}${S.assets?`<label class="btn small" style="cursor:pointer">Upload<input type="file" accept="image/*" data-act="coverup" hidden></label>`:''}${cv.photo?pick('photo','','x','No photo'):''}</div>
       <div class="row"><span class="cl">Inside</span>${SKEYS.map(c=>`<button class="sw st-${c}" data-act="cvstyle" data-v="${c}" aria-pressed="${c===styleOf(real)}" title="${STYLES[c]}"><b>${STYLES[c]}</b></button>`).join('')}</div>
@@ -824,16 +891,16 @@ async function trimPng(blob){
 /* ---------- Magpie, the researcher ---------- */
 async function magResearch(id,topic,auto){
   const t=S.topics[id];if(!t||!S.sample||S.magBusy)return;
-  S.magBusy='Magpie is out collecting…';render();
+  S.magBusy='[sleuth] is on the case…';render();
   try{
     const b=t.brief||{};
-    const {data,sources}=await AI.research(`You are Magpie, a research assistant inside a visual scrapbook app. The person is curious, visually minded and works in fashion. ${AI.key?'Use web search to check facts.':''}
+    const {data,sources}=await AI.research(`You are Sleuth, a meticulous private-investigator-style researcher inside a visual scrapbook app. The person is curious, visually minded and works in fashion. ${AI.key?'Use web search to check facts.':''}
 Research this for their journal "${t.title}": ${topic||t.title}.${b.about?`\nWhat they said it is about: ${b.about}`:''}${b.motifs?`\nMotifs they associate with it: ${b.motifs}`:''}
 Break it into 5 sections that would each make a good scrapbook page. Reply with JSON only, no links or citations inside the JSON:
 {"summary":"two vivid sentences","sections":[{"title":"max 5 words","summary":"2-3 sentences","facts":["two short striking facts with real names and dates"],"question":"one question worth chasing","image":"a 2-4 word phrase to search a museum image archive"}]}`);
     const mag={ts:Date.now(),topic:topic||t.title,summary:clean(data.summary),sections:(data.sections||[]).slice(0,6).map(s=>({title:clean(s.title).slice(0,60),summary:clean(s.summary),facts:(s.facts||[]).slice(0,3).map(clean),question:clean(s.question),image:clean(s.image).slice(0,60)})),sources:(sources||[]).slice(0,10)};
     const cur=S.topics[id];if(!cur)return;
-    save(id,{magpie:mag,blurb:cur.blurb||mag.summary},'Magpie researched: '+mag.topic);
+    save(id,{magpie:mag,blurb:cur.blurb||mag.summary},'[sleuth] opened a case: '+mag.topic);
     S.magBusy='';render();
     if(auto&&S.open===id)for(const i of [0,1])await magPage(id,i);
   }catch(e){S.magBusy='';toast(aiErr(e));render()}
@@ -845,7 +912,7 @@ async function magPage(id,i){
   const texts=[mkp({t:sec.title,font:HFONT[st],color:TCOL[0],bg:'',fs:3.2,x:6,y:8,w:40,z:z++}),mkp({t:sec.summary,font:'sans',color:TCOL[0],bg:'',fs:1.3,x:6,y:28,w:32,z:z++}),...(sec.question?[mkp({t:sec.question,font:'hand',color:'#5b4a8a',bg:'',fs:2.3,x:56,y:76,w:38,r:-2,z:z++})]:[])];
   const notes=sec.facts.slice(0,2).map((f,k)=>mkp({t:f,ts:Date.now(),by:'magpie',x:7+k*20,y:62+k*4,w:17,r:k?2:-2,z:z++}));
   S.pno=pg;setSel([]);
-  save(id,{pcount:Math.max(pageCount(t),pg+1),shapes:[...(t.shapes||[]),...slots],texts:[...(t.texts||[]),...texts],notes:[...(t.notes||[]),...notes],questions:sec.question&&!(t.questions||[]).some(q=>q.q===sec.question)?[...(t.questions||[]),{id:uid(),q:sec.question,a:'',done:false}]:(t.questions||[])},'Magpie made a page: '+sec.title);
+  save(id,{pcount:Math.max(pageCount(t),pg+1),shapes:[...(t.shapes||[]),...slots],texts:[...(t.texts||[]),...texts],notes:[...(t.notes||[]),...notes],questions:sec.question&&!(t.questions||[]).some(q=>q.q===sec.question)?[...(t.questions||[]),{id:uid(),q:sec.question,a:'',done:false}]:(t.questions||[])},'[sleuth] filed a page: '+sec.title);
   if(DESK&&S.assets&&sec.image)await sourcePics(id,sec.image,slots.map(s=>s.id));
 }
 async function sourcePics(id,q,slotIds){
@@ -865,22 +932,22 @@ async function sourcePics(id,q,slotIds){
 }
 async function magAsk(id,q){
   const t=S.topics[id];if(!t||!S.sample||S.magBusy||!q)return;
-  S.magBusy='Magpie is looking that up…';S.magAns=null;render();
+  S.magBusy='[sleuth] is looking into it…';S.magAns=null;render();
   try{
-    const p=`You are Magpie, a research assistant in a scrapbook app. Journal: "${t.title}". Answer in under 110 words, concretely, with real names and dates, plain text with no links or markdown. Question: ${q}`;
+    const p=`You are Sleuth, a meticulous private-investigator-style researcher in a scrapbook app. Journal: "${t.title}". Answer in under 110 words, concretely, with real names and dates, plain text with no links or markdown. Question: ${q}`;
     if(AI.key){const r=await AI.call(p,true);S.magAns={q,a:clean(r.text),sources:r.sources.slice(0,4)}}else{const r=await S.sample(p);S.magAns={q,a:r.text.trim(),sources:[]}}
   }catch(e){toast(aiErr(e))}
   S.magBusy='';render();
 }
 function magPanel(t){
-  if(!S.sample)return `<h3>Magpie</h3><p class="hintp">Magpie researches a subject with you, breaks it into pages, and finds pictures.</p>${DESK?`<p class="hintp">It needs an OpenAI key to work in this app.</p><button class="tb wide acc" data-act="settings">Add your key in Settings</button>`:'<p class="hintp">It isn’t available in this view.</p>'}`;
+  if(!S.sample)return `<h3>[sleuth]</h3><p class="hintp">Your private investigator. It opens a case on a subject, digs up what there is to know, breaks it into pages and finds pictures.</p>${DESK?`<p class="hintp">It needs an OpenAI key to work in this app.</p><button class="tb wide acc" data-act="settings">Add your key in Settings</button>`:'<p class="hintp">It isn’t available in this view.</p>'}`;
   const m=t.magpie,a=S.magAns;
-  return `<h3>Magpie, your researcher</h3>
-   <form data-act="magres" class="mform"><textarea class="pin" id="in-mag" name="q" rows="2" placeholder="What should Magpie look into?">${esc(m?.topic||t.title)}</textarea><button class="tb wide acc" ${S.magBusy?'disabled':''}>${S.magBusy||(m?'Research again':'Research this')}</button></form>
+  return `<h3>[sleuth] — your investigator</h3>
+   <form data-act="magres" class="mform"><textarea class="pin" id="in-mag" name="q" rows="2" placeholder="What should [sleuth] look into?">${esc(m?.topic||t.title)}</textarea><button class="tb wide acc" ${S.magBusy?'disabled':''}>${S.magBusy||(m?'Reopen the case':'Open a case')}</button></form>
    ${m?`<p class="msum">${esc(m.summary)}</p>${m.sections.map((s,i)=>`<div class="msec"><b>${esc(s.title)}</b><p>${esc(s.summary)}</p><ul>${s.facts.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>${s.question?`<p class="mq">${esc(s.question)}</p>`:''}<div class="mrow"><button class="tb" data-act="magpage" data-i="${i}">Make a page</button><button class="tb" data-act="magpin" data-i="${i}">Pin the facts</button></div></div>`).join('')}
-   <button class="tb wide" data-act="magall">Make a page for every section</button>
-   ${m.sources?.length?`<h3>Sources</h3>${m.sources.map(s=>`<a class="msrc" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}`:''}`:`<p class="hintp">${AI.key?'Magpie searches the web, then splits the subject into sections you can turn into pages.':'Magpie splits the subject into sections you can turn into pages.'}${DESK?' Pictures come from Wikimedia Commons, with credits saved to your Library.':''}</p>`}
-   <h3>Ask Magpie</h3><form data-act="magask" class="nform"><input class="pin" id="in-magq" name="q" placeholder="Ask anything about this…" autocomplete="off"><button class="tb" ${S.magBusy?'disabled':''}>Ask</button></form>
+   <button class="tb wide" data-act="magall">Make a page for every lead</button>
+   ${m.sources?.length?`<h3>Evidence</h3>${m.sources.map(s=>`<a class="msrc" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}`:''}`:`<p class="hintp">${AI.key?'[sleuth] searches the web, then files what it finds as leads you can turn into pages.':'[sleuth] files what it knows as leads you can turn into pages.'}${DESK?' Pictures come from Wikimedia Commons, with credits saved to your Library.':''}</p>`}
+   <h3>Question [sleuth]</h3><form data-act="magask" class="nform"><input class="pin" id="in-magq" name="q" placeholder="Ask anything about this…" autocomplete="off"><button class="tb" ${S.magBusy?'disabled':''}>Ask</button></form>
    ${a?`<div class="msec"><b>${esc(a.q)}</b><p>${esc(a.a)}</p>${a.sources.map(s=>`<a class="msrc" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join('')}<div class="mrow"><button class="tb" data-act="magpinans">Pin as a note</button></div></div>`:''}`;
 }
 /* ---------- sticker packs made for one journal ---------- */
@@ -906,11 +973,56 @@ async function makeStickers(id,one){
 function settingsModal(){
   return `<div class="modal" data-act="closeset"><form data-act="savekey">
     <h2>Settings</h2>
-    <p style="margin:0;font-size:14px;line-height:1.5">Magpie, sticker packs and the other AI features run on your own OpenAI key. The key is kept on this computer only. What you use is charged to your OpenAI account: research is typically a penny or two a go, and a pack of eight stickers a few pence to around 20p.</p>
+    <p style="margin:0;font-size:14px;line-height:1.5">[sleuth], sticker packs and the other AI features run on your own OpenAI key. The key is kept on this computer only. What you use is charged to your OpenAI account: research is typically a penny or two a go, and a pack of eight stickers a few pence to around 20p.</p>
     <label>OpenAI API key<input class="field" id="set-key" name="key" type="password" placeholder="${AI.key?'A key is saved. Paste a new one to replace it.':'sk-…'}" autocomplete="off"></label>
     <p id="set-msg" style="margin:0;font-size:13px;min-height:1.3em">${esc(S.setMsg||'')}</p>
     <div style="display:flex;gap:8px;justify-content:flex-end">${AI.key?'<button type="button" class="btn" data-act="delkey">Remove the key</button>':''}<button type="button" class="btn" data-act="closeset">Close</button><button class="btn dark">Save</button></div>
   </form></div>`;
+}
+/* ---------- your own handwriting: write each character once, then use it as a lettering ---------- */
+let HAND=null;
+const HCHARS=[...'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?\'"-&:;()'];
+const hpath=st=>{if(st.length<2)return `M${st[0][0]} ${st[0][1]}l.001 0`;let d=`M${st[0][0]} ${st[0][1]}`;for(let i=1;i<st.length-1;i++){const mx=(st[i][0]+st[i+1][0])/2,my=(st[i][1]+st[i+1][1])/2;d+=`Q${st[i][0]} ${st[i][1]} ${mx.toFixed(3)} ${my.toFixed(3)}`}const l=st[st.length-1];return d+`L${l[0]} ${l[1]}`};
+function handHTML(text,seed){
+  let i=0;
+  return String(text).split('\n').map(line=>line.split(' ').map(word=>`<span class="hw">${[...word].map(ch=>{const g=HAND?.g?.[ch],n=hash(seed+ch+(i++));
+    if(!g)return `<span class="hf">${esc(ch)}</span>`;
+    return `<svg class="hg" viewBox="${(g.x0-.03).toFixed(3)} 0 ${(g.w+.06).toFixed(3)} 1" style="width:${((g.w+.06)*1.7).toFixed(3)}em;transform:rotate(${(n%5-2)*.9}deg) translateY(${((n>>3)%5-2)*.012}em)" data-ch="${esc(ch)}" aria-hidden="true">${g.s.map(st=>`<path d="${hpath(st)}"/>`).join('')}</svg>`}).join('')}</span>`).join('<span class="hsp"></span>')).join('<br>');
+}
+const H={i:0,strokes:[],cur:null,g:{}};
+function handOpen(){H.i=0;H.g=JSON.parse(JSON.stringify(HAND?.g||{}));$('#handm').hidden=false;handShow()}
+function handShow(){
+  const ch=HCHARS[H.i],c=$('#handc'),g=c.getContext('2d'),W=c.width;
+  H.strokes=H.g[ch]?H.g[ch].raw.map(s=>s.map(p=>[...p])):[];H.cur=null;
+  $('#hand-ch').textContent=ch;$('#hand-n').textContent=`${H.i+1} of ${HCHARS.length} — ${Object.keys(H.g).length} written`;
+  $('#hand-back').disabled=!H.i;$('#hand-next').textContent=H.i===HCHARS.length-1?'Finish':'Next';
+  handDraw();
+}
+function handDraw(){
+  const c=$('#handc'),g=c.getContext('2d'),W=c.width;g.clearRect(0,0,W,W);
+  g.strokeStyle='rgba(0,0,0,.14)';g.lineWidth=1;g.setLineDash([6,6]);for(const y of [.38,.7]){g.beginPath();g.moveTo(0,W*y);g.lineTo(W,W*y);g.stroke()}g.setLineDash([]);
+  g.fillStyle='rgba(0,0,0,.07)';g.font=`${W*.5}px 'Inter Tight',sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.fillText(HCHARS[H.i],W/2,W*.7);
+  g.strokeStyle='#161617';g.lineWidth=W*.022;g.lineCap=g.lineJoin='round';
+  for(const st of [...H.strokes,...(H.cur?[H.cur]:[])]){g.beginPath();st.forEach(([x,y],i)=>i?g.lineTo(x*W,y*W):g.moveTo(x*W,y*W));if(st.length===1)g.lineTo(st[0][0]*W+.1,st[0][1]*W);g.stroke()}
+}
+function handKeep(){
+  const ch=HCHARS[H.i];if(!H.strokes.length){delete H.g[ch];return}
+  const xs=H.strokes.flat().map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs);
+  const thin=st=>st.filter((p,i)=>i===0||i===st.length-1||i%2===0).map(p=>[+p[0].toFixed(3),+p[1].toFixed(3)]);
+  H.g[ch]={x0:+x0.toFixed(3),w:+Math.max(.06,x1-x0).toFixed(3),s:H.strokes.map(thin),raw:H.strokes.map(thin)};
+}
+async function handSave(){handKeep();HAND=Object.keys(H.g).length?{g:H.g}:null;try{await localKit?.db.meta.set('hand',HAND)}catch(e){}$('#handm').hidden=true;render();toast(HAND?`Saved your handwriting: ${Object.keys(HAND.g).length} characters.`:'No handwriting saved.')}
+{
+  const c=$('#handc'),pt=e=>{const r=c.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);H.cur=[pt(e)];handDraw()});
+  c.addEventListener('pointermove',e=>{if(!H.cur)return;const p=pt(e),l=H.cur[H.cur.length-1];if(Math.hypot(p[0]-l[0],p[1]-l[1])>.006){H.cur.push(p);handDraw()}});
+  c.addEventListener('pointerup',()=>{if(H.cur){H.strokes.push(H.cur);H.cur=null;handDraw()}});
+  $('#hand-clear').onclick=()=>{H.strokes=[];handDraw()};
+  $('#hand-undo').onclick=()=>{H.strokes.pop();handDraw()};
+  $('#hand-back').onclick=()=>{handKeep();if(H.i)H.i--;handShow()};
+  $('#hand-next').onclick=()=>{handKeep();if(H.i===HCHARS.length-1){handSave();return}H.i++;handShow()};
+  $('#hand-done').onclick=handSave;
+  $('#hand-cancel').onclick=()=>{$('#handm').hidden=true};
 }
 /* ---------- page templates ---------- */
 // item forms: ['slot',x,y,w,ar,{r,frame,look}] ['text',x,y,w,fs,string,font,{al,caps,color,bg,r}] ['rect'|'line',x,y,w,ar,color] ['stk',name,x,y,w,r,{blend,op}] ['note',x,y,w,string,r]
@@ -968,7 +1080,7 @@ async function fillSlotFile(slotId,file){
 /* ---------- editor ---------- */
 const sels=()=>S.multi.length?S.multi:(S.sel?[S.sel]:[]);
 const setSel=ids=>{S.multi=ids.length>1?ids:[];S.sel=ids[ids.length-1]||null};
-const RAIL=[['magpie','Magpie'],['templates','Templates'],['paper','Paper'],['photos','Photos'],['text','Text'],['pieces','Pieces'],['shapes','Shapes'],['layers','Layers'],['research','Research']];
+const RAIL=[['magpie','Sleuth'],['templates','Templates'],['paper','Paper'],['photos','Photos'],['text','Text'],['pieces','Pieces'],['shapes','Shapes'],['layers','Layers'],['research','Research']];
 const RICON={magpie:'<path d="M4 20c2-8 6-13 15-15-1 8-5 13-12 14M9 15l-5 5M11 13h5M13 10h4"/>',templates:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 10h18M10 10v10"/>',paper:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 8h6M9 12h6"/>',photos:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/>',text:'<path d="M5 6V4h14v2M12 4v16M9 20h6"/>',pieces:'<path d="M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 17l-5.6 3 1.3-6.2L3 9.5l6.3-.7z"/>',shapes:'<rect x="3" y="3" width="10" height="10"/><circle cx="16" cy="16" r="5"/>',layers:'<path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/>',research:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'};
 const SHC=['#1d1b18','#fbfaf6','#f4f4f2','#8fc0e6','#b3261e','#23408e','#c9a227','#9ec2c0','#e8a3b0','#3f5a45'];
 const PGROUPS=[['Tape',/^tape/],['Paper scraps',/^scrap/],['Finds',/^(eph|find)/],['Stamps',/^stamp/]];
@@ -983,7 +1095,7 @@ function ctxBar(t){
   const p=pieceOf(t,ids[0]);if(!p)return '';const k=p.kind;
   if(p.shape==='slot')return `<label class="tb acc" style="cursor:pointer">Choose a photo<input type="file" accept="image/*" data-act="slotfile" hidden></label><span class="lab">or drop one onto the slot, or click a photo in the Photos panel.</span>${order}`;
   return (k==='images'?`<button class="tb" data-act="cut">Cut out…</button>${p.orig?'<button class="tb" data-act="p" data-k="uncut">Undo cut-out</button>':''}${p.cut?`<button class="tb ${p.outline?'on':''}" data-act="p" data-k="outline">Sticker outline</button>`:`<select data-pk="frame" aria-label="Frame">${opt('','Frame: page’s own',p.frame)}${opt('none','No frame',p.frame)}${opt('polaroid','Polaroid',p.frame)}${opt('border','White border',p.frame)}</select><select data-pk="ar" aria-label="Crop">${opt('','Crop: original',String(p.ar||''))}${opt('1','Square',String(p.ar||''))}${opt('1.25','Portrait',String(p.ar||''))}${opt('0.75','Landscape',String(p.ar||''))}${opt('0.5','Wide',String(p.ar||''))}</select>`}<select data-pk="look" aria-label="Look">${opt('','Look: as it is',p.look)}${opt('bw','Black and white',p.look)}${opt('warm','Warm',p.look)}${opt('fade','Faded',p.look)}${opt('ink','High contrast',p.look)}</select>`:'')
-   +(k==='texts'?`<select data-pk="font" aria-label="Lettering">${Object.entries(TFONT).map(([v,f])=>opt(v,f[1],p.font)).join('')}</select><button class="ib" data-act="p" data-k="smaller" title="Smaller">A−</button><button class="ib" data-act="p" data-k="bigger" title="Bigger">A+</button>${[['left','⇤'],['center','↔'],['right','⇥']].map(([a,g])=>`<button class="ib ${(p.al||'left')===a?'on':''}" data-act="p" data-k="al" data-v="${a}" title="Text ${a}">${g}</button>`).join('')}<button class="ib ${p.caps?'on':''}" data-act="p" data-k="caps" title="Capitals">AA</button>${TCOL.map(c=>`<button class="dot" style="background:${c}" data-act="p" data-k="color" data-v="${c}" aria-label="Colour ${c}"></button>`).join('')}<select data-pk="bg" aria-label="Backing">${opt('','No backing',p.bg)}${opt('strip','Paper strip',p.bg)}${opt('label','Label tape',p.bg)}${opt('hi','Highlighter',p.bg)}</select>`:'')
+   +(k==='texts'?`<select data-pk="font" aria-label="Lettering">${Object.entries(TFONT).filter(([v])=>v!=='mine'||HAND).map(([v,f])=>opt(v,f[1],p.font)).join('')}</select><button class="ib" data-act="p" data-k="smaller" title="Smaller">A−</button><button class="ib" data-act="p" data-k="bigger" title="Bigger">A+</button>${[['left','⇤'],['center','↔'],['right','⇥']].map(([a,g])=>`<button class="ib ${(p.al||'left')===a?'on':''}" data-act="p" data-k="al" data-v="${a}" title="Text ${a}">${g}</button>`).join('')}<button class="ib ${p.caps?'on':''}" data-act="p" data-k="caps" title="Capitals">AA</button>${TCOL.map(c=>`<button class="dot" style="background:${c}" data-act="p" data-k="color" data-v="${c}" aria-label="Colour ${c}"></button>`).join('')}<select data-pk="bg" aria-label="Backing">${opt('','No backing',p.bg)}${opt('strip','Paper strip',p.bg)}${opt('label','Label tape',p.bg)}${opt('hi','Highlighter',p.bg)}</select>`:'')
    +(k==='shapes'?SHC.map(c=>`<button class="dot ${p.color===c?'on':''}" style="background:${c}" data-act="p" data-k="color" data-v="${c}" aria-label="Colour ${c}"></button>`).join(''):'')
    +(k==='texts'||k==='notes'?'<button class="tb" data-act="p" data-k="edit">Rewrite</button>':'')
    +`<span class="vr"></span><button class="tb ${p.flip?'on':''}" data-act="p" data-k="flip">Flip</button><select data-pk="blend" aria-label="Blend">${opt('','Solid',p.blend)}${opt('multiply','See-through',p.blend)}${opt('screen','Light',p.blend)}${opt('overlay','Overlay',p.blend)}${opt('darken','Darken',p.blend)}</select><label class="lab">Fade <input type="range" min="15" max="100" value="${Math.round((p.op??1)*100)}" data-pk="op"></label><select data-pk="fx" aria-label="Motion">${opt('','Still',p.fx)}${opt('float','Float',p.fx)}${opt('wobble','Wobble',p.fx)}${opt('pulse','Pulse',p.fx)}${opt('spin','Spin',p.fx)}${opt('flicker','Flicker',p.fx)}</select><span class="vr"></span>${align}${order}`;
@@ -999,7 +1111,8 @@ function panel(t,st){
     return `<h3>Photos</h3><label class="tb wide acc" style="cursor:pointer">${S.uploading?`Adding ${plural(S.uploading,'image')}…`:'Upload images'}<input type="file" accept="image/*" multiple data-act="upload" hidden ${A?'':'disabled'}></label><p class="hintp">Or drop images onto the page, or paste them.</p>
     ${lib.length?`<h3>In this journal</h3><div class="grid3">${lib.map(m=>`<button class="lib" data-act="addimg" data-v="${esc(m.id)}" style="background-image:url(${esc(src(m.id))})" aria-label="Add this photo to the page"></button>`).join('')}</div>`:''}`}
   if(tab==='text')return `<h3>Text</h3><button class="tp" data-act="addtext" data-fs="4.6" data-w="34" style="font:400 30px 'Instrument Serif',serif">Add a heading</button><button class="tp" data-act="addtext" data-fs="2.6" data-w="26" style="font:700 19px 'Inter Tight',sans-serif">Add a subheading</button><button class="tp" data-act="addtext" data-fs="1.45" data-w="22" style="font:400 14px 'Inter Tight',sans-serif">Add a little body text</button>
-    <h3>Lettering</h3>${Object.entries(TFONT).map(([k,f])=>`<button class="tp" data-act="addtext" data-font="${k}" data-fs="3" data-w="26" style="font-family:${f[0]};font-weight:${f[2]||400};font-style:${f[3]||'normal'};font-size:22px">${f[1]}</button>`).join('')}
+    <h3>Your handwriting</h3>${HAND?`<button class="tp" data-act="addtext" data-font="mine" data-fs="3" data-w="26" style="font-size:22px"><span class="mine">${handHTML('Add my handwriting','p')}</span></button><button class="tb wide" data-act="handopen">Redo or add characters</button>`:`<p class="hintp">Write each letter once and use it as your own lettering.</p><button class="tb wide acc" data-act="handopen">Make my handwriting</button>`}
+    <h3>Lettering</h3>${Object.entries(TFONT).filter(([k])=>k!=='mine').map(([k,f])=>`<button class="tp" data-act="addtext" data-font="${k}" data-fs="3" data-w="26" style="font-family:${f[0]};font-weight:${f[2]||400};font-style:${f[3]||'normal'};font-size:22px">${f[1]}</button>`).join('')}
     <h3>Labels</h3><button class="tp" data-act="addtext" data-font="mono" data-bg="label" data-fs="1.8" data-w="18"><span style="background:#151515;color:#fff;padding:3px 10px;font:700 14px 'Space Mono',monospace;letter-spacing:.08em">LABEL TAPE</span></button><button class="tp" data-act="addtext" data-font="pen" data-bg="hi" data-fs="3" data-w="22"><span style="background:rgba(255,232,60,.85);color:#111;padding:0 8px;font:700 20px Caveat,cursive">Highlighter</span></button><button class="tp" data-act="addtext" data-font="type" data-bg="strip" data-fs="2" data-w="20"><span style="background:#f3efe4;color:#111;padding:3px 10px;font:14px 'Special Elite',monospace">Paper strip</span></button>
     <h3>Note</h3><form data-act="addnote" class="nform"><input class="pin" id="in-note" name="n" placeholder="Pin a note to the page…" autocomplete="off"><button class="tb">Pin</button></form>`;
   if(tab==='pieces')return `<h3>This journal’s stickers</h3>${(t.pack||[]).length?`<div class="grid3">${t.pack.map(k=>`<button class="stk" data-act="addpack" data-v="${esc(k.id)}" title="${esc(k.name)}"><img src="${esc(src(k.id))}" alt="${esc(k.name)}"></button>`).join('')}</div>`:''}
@@ -1053,7 +1166,7 @@ function scrap(t,s){
   let inner;
   if(k==='images')inner=`<div class="${cls} ${s.cut?'cut':''} ${s.outline?'outline':''} fr-${esc(s.frame||(styleOf(t)==='notebook'&&!s.cut?'polaroid':'auto'))} ${s.look?'lk-'+esc(s.look):''}"><img src="${src(s.id)}" alt="" draggable="false" ${+s.ar&&s.frame!=='polaroid'?`style="aspect-ratio:1/${+s.ar};object-fit:cover"`:''}></div>`;
   else if(k==='notes')inner=`<div class="${cls}"><div class="body"><div class="tx">${esc(s.t)}</div><small>${fmtD(s.ts||Date.now())}</small></div></div>`;
-  else if(k==='texts'){const f=TFONT[s.font]||TFONT.type;inner=`<div class="${cls}"><div class="body tx ${s.bg?'bg-'+esc(s.bg):''}" style="font-family:${f[0]};font-weight:${f[2]||400};font-style:${f[3]||'normal'};font-size:${+s.fs||3}cqw;text-align:${['center','right'].includes(s.al)?s.al:'left'};${s.caps?'text-transform:uppercase;letter-spacing:.07em;':''}color:${TCOL.includes(s.color)?s.color:TCOL[0]}">${esc(s.t)}</div></div>`}
+  else if(k==='texts'){const f=TFONT[s.font]||TFONT.type;inner=`<div class="${cls}"><div class="body tx ${s.bg?'bg-'+esc(s.bg):''}" style="font-family:${f[0]};font-weight:${f[2]||400};font-style:${f[3]||'normal'};font-size:${+s.fs||3}cqw;text-align:${['center','right'].includes(s.al)?s.al:'left'};${s.caps?'text-transform:uppercase;letter-spacing:.07em;':''}color:${TCOL.includes(s.color)?s.color:TCOL[0]}"${s.font==='mine'&&HAND?` data-raw="${esc(s.t)}"`:''}>${s.font==='mine'&&HAND?handHTML(s.t,id):esc(s.t)}</div></div>`.replace('class="body tx ',s.font==='mine'&&HAND?'class="body tx mine ':'class="body tx ')}
   else if(k==='shapes'&&s.shape==='slot')inner=`<div class="${cls}"><div class="shp slot" style="aspect-ratio:1/${Math.max(.05,+s.ar||1)}"><span>+ Photo</span></div></div>`;
   else if(k==='shapes')inner=`<div class="${cls}"><div class="shp" style="aspect-ratio:1/${Math.max(.004,+s.ar||1)};background-color:${SHC.includes(s.color)?s.color:SHC[0]};border-radius:${s.shape==='oval'?'50%':'0'};${s.shape==='box'?`border:.16cqw solid ${SHC.includes(s.color)?s.color:SHC[0]}`:''}"></div></div>`.replace('class="shp"',s.shape==='box'?'class="shp box"':'class="shp"');
   else inner=`<div class="${cls} ${/^(tape|stamp|find)/.test(String(s.s))?'':'shadow'}"><img src="${stickerURL(s.s)}" alt="" draggable="false"></div>`;
@@ -1090,20 +1203,45 @@ function logbook(){
     <p style="font:500 19px/1.2 Caveat;margin-top:30px;opacity:.75">Curious, then exploring, then a deep dive, then woven into my work.</p>
    </section></div>`;
 }
+const MOODS=['soft and romantic','raw and archival','bold and graphic','cute and trashy','dark and moody','clean and minimal'];
+const WZ=[['title','What are you curious about?','e.g. The history of hats'],['cover','Pick a cover.',''],['about','What is it about, in a sentence?','How hats went from everyday to rare, and who made them'],['motifs','Name three things you picture.','cloche hats, hat pins, a milliner’s wooden block'],['mood','What’s the mood?',''],['shelf','Which shelf does it sit on?',''],['help','Want a hand getting started?','']];
 function modal(){
-  return `<div class="modal" data-act="closemodal"><form data-act="create">
-    <h2>A new journal</h2>
-    <div class="cvpick"><button type="button" class="rb arrow" data-act="ncv" data-d="-1" aria-label="Previous cover">${ico('left')}</button><span class="book">${coverOf({id:'~new',title:document.getElementById('n-title')?.value||'Your title',shelf:document.getElementById('n-shelf')?.value||'other',created:Date.now(),cv:{kind:CK[S.ncv]}},order().length+1)}</span><button type="button" class="rb arrow" data-act="ncv" data-d="1" aria-label="Next cover">${ico('right')}</button></div><p class="cvname">${COVERS[CK[S.ncv]][0]} — ${S.ncv+1} of ${CK.length}</p>
-    <label>What are you wondering about?<input class="field" id="n-title" name="title" required placeholder="e.g. The history of hats" autocomplete="off"></label>
-    <label>Shelf (sets the paper; you can change it after)<select class="field" id="n-shelf" name="shelf">${SHELVES.map(s=>`<option value="${s.k}">${esc(s.n)}</option>`).join('')}</select></label>
-    <label>What is it about, in a sentence?<input class="field" id="n-about" name="about" placeholder="How hats went from everyday to rare, and who made them" autocomplete="off"></label>
-    <label>Three things, objects or motifs you picture<input class="field" id="n-motifs" name="motifs" placeholder="cloche hats, hat pins, a milliner’s wooden block" autocomplete="off"></label>
-    <label>Mood<select class="field" id="n-mood" name="mood"><option value="">No particular mood</option><option>soft and romantic</option><option>raw and archival</option><option>bold and graphic</option><option>cute and trashy</option><option>dark and moody</option><option>clean and minimal</option></select></label>
-    <label>A first question (optional)<input class="field" id="n-q" name="q" placeholder="Why did everyone stop wearing hats?" autocomplete="off"></label>
-    <label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="draft" id="n-draft" checked> ${S.sample?'Have Magpie research it and draft the first pages':'Lay out a first page for me'}</label>
-    ${AI.key?`<label style="flex-direction:row;align-items:center;gap:8px;color:var(--ink)"><input type="checkbox" name="pack" id="n-pack"> Make a sticker pack for it (eight stickers, charged to your OpenAI key)</label>`:''}
-    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" data-act="closemodal">Cancel</button><button class="btn dark">Start the journal</button></div>
+  const z=S.wz,[key,q,ph]=WZ[z.step],n=String(z.step+1).padStart(2,'0'),tot=String(WZ.length).padStart(2,'0');
+  let body='';
+  if(key==='cover')body=`<div class="cvpick"><button type="button" class="rb arrow" data-act="ncv" data-d="-1" aria-label="Previous cover">${ico('left')}</button><span class="book">${coverOf({id:'~new',title:z.title||'Your title',shelf:z.shelf||'other',created:Date.now(),cv:{kind:CK[S.ncv]}},order().length+1)}</span><button type="button" class="rb arrow" data-act="ncv" data-d="1" aria-label="Next cover">${ico('right')}</button></div><p class="cvname">${COVERS[CK[S.ncv]][0]} — ${S.ncv+1} of ${CK.length}</p>`;
+  else if(key==='mood')body=`<div class="wzopts">${MOODS.map(m=>`<button type="button" class="wzo ${z.mood===m?'on':''}" data-act="wzpick" data-k="mood" data-v="${m}">${m}</button>`).join('')}</div>`;
+  else if(key==='shelf')body=`<div class="wzopts">${SHELVES.map(s=>`<button type="button" class="wzo ${z.shelf===s.k?'on':''}" data-act="wzpick" data-k="shelf" data-v="${s.k}">${esc(s.n)}</button>`).join('')}</div>`;
+  else if(key==='help')body=`<div class="wzopts col">
+      <label class="wzc"><input type="checkbox" id="wz-sleuth" ${z.sleuth?'checked':''} ${S.sample?'':'disabled'}><span><b>[sleuth] opens a case</b>${S.sample?'Your investigator researches it and drafts the first pages.':DESK?'Needs an OpenAI key. Add one in Settings first.':'Not available in this view.'}</span></label>
+      <label class="wzc"><input type="checkbox" id="wz-pack" ${z.pack?'checked':''} ${AI.key?'':'disabled'}><span><b>Make a sticker pack</b>${AI.key?'Eight stickers, stamps and scraps made for this subject. Charged to your OpenAI key.':DESK?'Needs an OpenAI key. Add one in Settings first.':'Works in the desktop app.'}</span></label>
+    </div>`;
+  else body=`<input class="wzin" id="wz-in" value="${esc(z[key]||'')}" placeholder="${esc(ph)}" autocomplete="off" ${key==='title'?'required':''}>`;
+  return `<div class="wz"><form data-act="wz" class="wzf">
+    <div class="wzn">[${n}/${tot}] new journal</div>
+    <h2 class="wzq">${q}</h2>
+    ${body}
+    <div class="wzb"><button type="button" class="lnk" data-act="closemodal2">Cancel</button><span class="sp" style="flex:1"></span>${z.step?'<button type="button" class="btn" data-act="wzback">Back</button>':''}${key!=='title'&&key!=='help'?'<button type="button" class="lnk" data-act="wzskip">Skip the rest</button>':''}<button class="btn dark">${key==='help'?'Start the journal':'Next'}</button></div>
   </form></div>`;
+}
+function wzCreate(){
+  const z=S.wz;S.modal=false;
+  createTopic(z.title,z.shelf||'other','',z.about||'',{cv:{kind:CK[S.ncv]},brief:{about:z.about||'',motifs:z.motifs||'',mood:z.mood||''}}).then(async id=>{
+    go('page',id);
+    if(z.sleuth&&S.sample){S.tab='magpie';await magResearch(id,z.title,true)}else designPage(id,false);
+    if(z.pack&&AI.key)makeStickers(id);
+  });
+}
+function welcome(){
+  return `<div class="wz"><div class="wzf">
+    <div class="wzn">[scrappy] before you begin</div>
+    <h2 class="wzq">Would you like to set anything up first?</h2>
+    <div class="wzopts col">
+      ${DESK?`<button class="wzc" data-act="wel" data-v="key"><span><b>Brief [sleuth], your investigator</b>Add an OpenAI key so it can research subjects, find pictures and make stickers.</span></button>`:''}
+      <button class="wzc" data-act="wel" data-v="hand"><span><b>Make your handwriting</b>Write each letter once and use it as your own lettering.</span></button>
+      <button class="wzc" data-act="wel" data-v="new"><span><b>Start your first journal</b>Answer a few questions and begin.</span></button>
+    </div>
+    <div class="wzb"><span class="sp" style="flex:1"></span><button class="lnk" data-act="wel" data-v="">Not now, just look around</button></div>
+  </div></div>`;
 }
 function render(){
   if(S.lock){S.dirty=true;return}
@@ -1115,6 +1253,7 @@ function render(){
   let h;
   if(!S.loaded)h=`<p class="status">${esc(S.err||'')}</p>`;
   else h=S.view==='page'?page():S.view==='log'?logbook():contents();
+  if(S.welcome&&S.loaded)h+=welcome();
   if(S.modal)h+=modal();
   if(S.settings)h+=settingsModal();
   $('#b-set').hidden=!DESK;
@@ -1181,6 +1320,7 @@ function editText(n){
   const tx=n.querySelector('.tx'),id=n.dataset.id;if(!tx)return;S.lock=true;
   try{tx.contentEditable='plaintext-only'}catch(err){}
   if(tx.contentEditable!=='plaintext-only')tx.contentEditable='true';
+  if(tx.dataset.raw!=null){tx.textContent=tx.dataset.raw;tx.classList.remove('mine')}
   tx.focus();const r=document.createRange();r.selectNodeContents(tx);const s=getSelection();s.removeAllRanges();s.addRange(r);
   tx.addEventListener('blur',()=>{tx.contentEditable='false';S.lock=false;S.dirty=false;const v=tx.innerText.trim();if(v)patchPiece(id,{t:v});else render()},{once:true});
 }
@@ -1347,6 +1487,9 @@ async function exportPNG(){
       if(bs.backgroundColor!=='rgba(0, 0, 0, 0)'){g.shadowColor='rgba(0,0,0,.28)';g.shadowBlur=5;g.shadowOffsetY=2;g.fillStyle=bs.backgroundColor;g.fillRect(-w/2,-h/2,w,h);g.shadowColor='transparent'}
       const fs=parseFloat(ts.fontSize)*k,lh=(parseFloat(ts.lineHeight)||parseFloat(ts.fontSize)*1.2)*k,pad=parseFloat(bs.paddingLeft)*k;
       g.font=`${ts.fontStyle} ${ts.fontWeight} ${fs}px ${ts.fontFamily}`;g.fillStyle=ts.color;g.textBaseline='top';
+      if(tx.classList.contains('mine')){g.strokeStyle=ts.color;g.lineCap=g.lineJoin='round';
+        tx.querySelectorAll('.hg').forEach(sv=>{const gl=HAND?.g?.[sv.dataset.ch];if(!gl)return;const b=sv.getBoundingClientRect(),eb=el.getBoundingClientRect(),hh=sv.clientHeight*k,ww=sv.clientWidth*k,ox=-w/2+(sv.offsetLeft)*k,oy=-h/2+(sv.offsetTop)*k,sc=hh;g.lineWidth=sc*.04;
+          gl.s.forEach(st=>{g.beginPath();st.forEach(([x,y],i2)=>{const px=ox+(x-gl.x0+.03)*sc,py=oy+y*sc;i2?g.lineTo(px,py):g.moveTo(px,py)});g.stroke()})});g.restore();continue}
       wrapText(g,tx.innerText,w-pad*2).forEach((ln,i)=>g.fillText(ln,-w/2+pad,-h/2+parseFloat(bs.paddingTop)*k+i*lh+(lh-fs)/2));
     }
     g.restore();
@@ -1443,6 +1586,7 @@ async function draftPage(id){
 
 /* ---------- events ---------- */
 let wallDrag=null;
+document.addEventListener('wheel',e=>{if(S.view!=='contents'||S.modal||S.welcome||!e.target.closest?.('#pair'))return;const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:0;if(Math.abs(d)<24)return;const now=Date.now();if(now-(document._lw||0)<450)return;document._lw=now;S.wp=(S.wp||0)+(d>0?1:-1);render()},{passive:true});
 document.addEventListener('wheel',e=>{const w=e.target.closest?.('#wall');if(w&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){w.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
 document.addEventListener('pointerdown',e=>{const w=e.target.closest?.('#wall');if(w&&e.button===0&&e.pointerType==='mouse')wallDrag={w,x:e.clientX,sl:w.scrollLeft,moved:false}});
 document.addEventListener('pointermove',e=>{if(!wallDrag)return;const dx=e.clientX-wallDrag.x;if(Math.abs(dx)>6){wallDrag.moved=true;wallDrag.w.classList.add('grab')}if(wallDrag.moved)wallDrag.w.scrollLeft=wallDrag.sl-dx});
@@ -1451,7 +1595,7 @@ let swipeX=null,swiped=false;
 document.addEventListener('pointerdown',e=>{if(e.target.closest('#shelf')){swipeX=e.clientX;swiped=false}});
 document.addEventListener('pointerup',e=>{if(swipeX==null)return;const dx=e.clientX-swipeX;swipeX=null;if(Math.abs(dx)>50){swiped=true;setTimeout(()=>swiped=false,60);const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(dx<0?1:-1);if(all[i]){S.fid=all[i].id;render()}}});
 document.addEventListener('wheel',e=>{if(S.view!=='contents'||!e.target.closest('#shelf')||Math.abs(e.deltaX)<Math.abs(e.deltaY)||Math.abs(e.deltaX)<18)return;const now=Date.now();if(now-(document._wl||0)<420)return;document._wl=now;const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(e.deltaX>0?1:-1);if(all[i]){S.fid=all[i].id;render()}},{passive:true});
-const go=(view,id)=>{S.multi=[];S.view=view;if(id){S.open=id;S.fid=id}S.pno=0;S.confirmPg=false;S.coverEdit=false;setSel([]);S.editA=null;S.confirmDel=false;render();scrollTo(0,0)};
+const go=(view,id)=>{S.multi=[];if(view==='contents'&&S.open){const ix=order().findIndex(x=>x.id===S.open);if(ix>=0)S.wp=ix>>1}S.view=view;if(id){S.open=id;S.fid=id}S.pno=0;S.confirmPg=false;S.coverEdit=false;setSel([]);S.editA=null;S.confirmDel=false;render();scrollTo(0,0)};
 const unplace=({x,y,w,r,z,...m})=>m;
 function pieceAct(k,v){
   const t=S.topics[S.open],ids=sels();if(!t||!ids.length)return;
@@ -1481,19 +1625,26 @@ document.addEventListener('click',e=>{
   if(a==='settings'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30);return}
   if(a==='closeset'){if(e.target===el){S.settings=false;render()}return}
   if(a==='delkey'){setKey('');localKit?.db.meta.set('openai','');S.setMsg='Key removed.';render();return}
+  if(a==='closemodal2'){S.modal=false;render();return}
+  if(a==='wzback'){const i2=$('#wz-in');if(i2)S.wz[WZ[S.wz.step][0]]=i2.value.trim();S.wz.step=Math.max(0,S.wz.step-1);render();setTimeout(()=>$('#wz-in')?.focus(),30);return}
+  if(a==='wzpick'){S.wz[el.dataset.k]=el.dataset.v;S.wz.step++;render();setTimeout(()=>$('#wz-in')?.focus(),30);return}
+  if(a==='wzskip'){const i2=$('#wz-in');if(i2)S.wz[WZ[S.wz.step][0]]=i2.value.trim();wzCreate();return}
+  if(a==='wel'){S.welcome=false;localKit?.db.meta.set('welcomed',1);const v=el.dataset.v;render();if(v==='key'){S.settings=true;S.setMsg='';render();setTimeout(()=>$('#set-key')?.focus(),30)}else if(v==='hand')handOpen();else if(v==='new'){S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false};S.ncv=0;S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}return}
+  if(a==='handopen'){handOpen();return}
   if(a==='closemodal'){if(e.target===el){S.modal=false;render()}return}
   if(a==='nav')go(el.dataset.v);
   else if(a==='open'){if(swiped)return;const bk=S.view==='contents'&&[...document.querySelectorAll('.book')].find(b=>b.dataset.id===id);
-    if(bk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.fid=id;const wl=$('#wall'),tr=wl&&wl.querySelector('.track');if(tr){const sl=wl.scrollLeft,bb=bk.getBoundingClientRect();tr.style.transform=`translateX(${-sl}px)`;bk.style.transformOrigin=`${(innerWidth/2-bb.left)/bb.width*100}% 40%`}bk.classList.add('opening');bk.closest('.shelfwrap').classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;go('page',id);const ap=$('#app');ap.classList.add('enter');setTimeout(()=>ap.classList.remove('enter'),600)},860)}else go('page',id)}
+    if(bk&&!matchMedia('(prefers-reduced-motion:reduce)').matches){S.fid=id;const wl=$('#wall'),tr=wl&&wl.querySelector('.track');if(tr){const sl=wl.scrollLeft,bb=bk.getBoundingClientRect();tr.style.transform=`translateX(${-sl}px)`;bk.style.transformOrigin=`${(innerWidth/2-bb.left)/bb.width*100}% 40%`}bk.classList.add('opening');bk.closest('.shelfwrap,.libr').classList.add('zoom');S.lock=true;setTimeout(()=>{S.lock=false;S.dirty=false;go('page',id);const ap=$('#app');ap.classList.add('enter');setTimeout(()=>ap.classList.remove('enter'),600)},860)}else go('page',id)}
   else if(a==='focus'){if(swiped)return;S.fid=id;S.confirmDel=false;render()}
   else if(a==='step'){const all=shelfItems(),i=all.findIndex(x=>x.id===S.fid)+(+el.dataset.d);if(all[i]){S.fid=all[i].id;S.confirmDel=false;render()}}
   else if(a==='covedit'){if(id){S.fid=id;S.coverEdit=true}else S.coverEdit=false;S.confirmDel=false;render()}
+  else if(a==='libgo'){S.wp=(S.wp||0)+(+el.dataset.d);S.confirmDel=false;render()}
   else if(a==='wallgo'){const w=$('#wall');if(w)w.scrollBy({left:(+el.dataset.d)*Math.max(480,innerWidth*.55),behavior:'smooth'})}
   else if(a==='shelfdel'){if(id)S.fid=id;S.confirmDel=true;S.coverEdit=false;render()}
   else if(a==='shelfdelyes'){const tid=S.fid;delete S.topics[tid];S.confirmDel=false;S.fid=null;render();S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
   else if(a==='cv'&&S.topics[S.fid]){const f=S.topics[S.fid];save(f.id,{cv:{...(f.cv||{}),[el.dataset.k]:el.dataset.v}})}
   else if(a==='cvstyle'&&S.topics[S.fid]){save(S.fid,{style:el.dataset.v,paper:''})}
-  else if(a==='new'){if(swiped)return;if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.modal=true;render();setTimeout(()=>$('#n-title')?.focus(),30)}
+  else if(a==='new'){if(swiped)return;if(el.dataset.k!=null)S.ncv=+el.dataset.k;else S.ncv=order().length%CK.length;S.wz={step:0,title:'',shelf:'other',sleuth:!!S.sample,pack:false};S.modal=true;render();setTimeout(()=>$('#wz-in')?.focus(),30)}
   else if(a==='spark')spark();
   else if(a==='sparkx'){S.spark=null;render()}
   else if(a==='delcancel'){S.confirmDel=false;render()}
@@ -1510,8 +1661,8 @@ document.addEventListener('click',e=>{
   else if(a==='tpl')addTemplate(+el.dataset.v);
   else if(a==='magpage')magPage(t.id,+el.dataset.i);
   else if(a==='magall')(async()=>{for(let i=0;i<(t.magpie?.sections||[]).length;i++)await magPage(t.id,i)})();
-  else if(a==='magpin'){const sec=t.magpie?.sections?.[+el.dataset.i];if(sec){const add=sec.facts.map((f,k)=>({id:uid(),t:f,ts:Date.now(),by:'magpie',pg:S.pno,x:56+k*17,y:30+k*6,w:15,r:k?2:-2,z:700+k}));save(t.id,{notes:[...(t.notes||[]),...add]},'Pinned facts from Magpie')}}
-  else if(a==='magpinans'&&S.magAns){const nid=uid(),sp=spot();addPiece('notes',{id:nid,t:S.magAns.a,ts:Date.now(),by:'magpie',x:sp.x,y:sp.y,w:19,r:-1},'Pinned an answer from Magpie')}
+  else if(a==='magpin'){const sec=t.magpie?.sections?.[+el.dataset.i];if(sec){const add=sec.facts.map((f,k)=>({id:uid(),t:f,ts:Date.now(),by:'magpie',pg:S.pno,x:56+k*17,y:30+k*6,w:15,r:k?2:-2,z:700+k}));save(t.id,{notes:[...(t.notes||[]),...add]},'Pinned facts from [sleuth]')}}
+  else if(a==='magpinans'&&S.magAns){const nid=uid(),sp=spot();addPiece('notes',{id:nid,t:S.magAns.a,ts:Date.now(),by:'magpie',x:sp.x,y:sp.y,w:19,r:-1},'Pinned an answer from [sleuth]')}
   else if(a==='mkpack')makeStickers(t.id);
   else if(a==='addpack'){const nid=uid(),sp=spot();addPiece('images',{id:el.dataset.v,pid:nid,cut:true,frame:'none',x:sp.x,y:sp.y,w:9,r:jit(nid,8)})}
   else if(a==='addimg'&&S.sel&&pieceOf(t,S.sel)?.shape==='slot')fillSlot(S.sel,el.dataset.v);
@@ -1546,10 +1697,10 @@ document.addEventListener('click',e=>{
   else if(a==='deltopic'){const tid=t.id;delete S.topics[tid];S.fid=null;go('contents');S.db.doc('topics/'+tid).delete().catch(()=>toast('Couldn’t remove it.'))}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){if(!$('#cutm').hidden){$('#cutm').hidden=true;return}if(S.settings){S.settings=false;render();return}if(S.modal){S.modal=false;render();return}if(sels().length){setSel([]);render()}return}
-  if(S.modal&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.closest('input,select')){S.ncv=(S.ncv+(e.key==='ArrowRight'?1:-1)+CK.length)%CK.length;render();return}
+  if(e.key==='Escape'){if(!$('#cutm').hidden){$('#cutm').hidden=true;return}if(!$('#handm').hidden){$('#handm').hidden=true;return}if(S.settings){S.settings=false;render();return}if(S.modal){S.modal=false;render();return}if(S.welcome){S.welcome=false;render();return}if(sels().length){setSel([]);render()}return}
+  if(S.modal&&WZ[S.wz.step][0]==='cover'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){S.ncv=(S.ncv+(e.key==='ArrowRight'?1:-1)+CK.length)%CK.length;render();return}
   if(e.key==='Enter'&&e.target.id==='f-title'){e.preventDefault();e.target.blur();return}
-  if(S.view==='contents'&&!S.modal&&!S.settings&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){const w=$('#wall');if(w)w.scrollBy({left:(e.key==='ArrowRight'?1:-1)*420,behavior:'smooth'});return}
+  if(S.view==='contents'&&!S.modal&&!S.settings&&!S.welcome&&!e.target.closest('input,textarea,select')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){S.wp=(S.wp||0)+(e.key==='ArrowRight'?1:-1);render();return}
   if(e.target.closest('input,textarea,select,[contenteditable=true],[contenteditable=plaintext-only]')||S.view!=='page'||!S.canWrite||!$('#cutm').hidden)return;
   const mod=e.metaKey||e.ctrlKey,kk=e.key.toLowerCase();
   if(mod&&kk==='z'){e.preventDefault();undoRedo(e.shiftKey);return}
@@ -1567,6 +1718,9 @@ document.addEventListener('submit',e=>{
   const v=k=>String(fd.get(k)||'').trim();
   const clear=()=>f.querySelectorAll('input:not([type=file]),textarea').forEach(i=>i.value='');
   if(a==='create'){const ti=v('title');if(!ti)return;const dr=fd.get('draft');S.modal=false;const pk=fd.get('pack'),brief={about:v('about'),motifs:v('motifs'),mood:v('mood')};createTopic(ti,v('shelf'),v('q'),v('about'),{cv:{kind:CK[S.ncv]},brief}).then(async id=>{go('page',id);if(dr){if(S.sample){S.tab='magpie';await magResearch(id,ti,true)}else draftPage(id)}if(pk)makeStickers(id)});return}
+  if(a==='wz'){const z=S.wz,key=WZ[z.step][0],i2=$('#wz-in');if(i2){z[key]=i2.value.trim();if(key==='title'&&!z.title)return}
+    if(key==='help'){z.sleuth=!!$('#wz-sleuth')?.checked;z.pack=!!$('#wz-pack')?.checked;wzCreate();return}
+    z.step++;render();setTimeout(()=>$('#wz-in')?.focus(),30);return}
   if(a==='savekey'){const k=v('key');if(!k){S.settings=false;render();return}S.setMsg='Checking the key…';render();
     fetch('https://api.openai.com/v1/models',{headers:{Authorization:'Bearer '+k}}).then(async r=>{if(!r.ok){S.setMsg='OpenAI didn’t accept that key.';render();return}setKey(k);await localKit?.db.meta.set('openai',k);S.setMsg='Saved. The key works.';render()}).catch(()=>{S.setMsg='Couldn’t reach OpenAI. Check your connection.';render()});return}
   if(!t)return;
@@ -1578,7 +1732,7 @@ document.addEventListener('submit',e=>{
   if(a==='addlink'&&v('u')){let u=v('u');if(!/^https?:\/\//i.test(u))u='https://'+u;u=u.replace(/^http:/i,'https:');const l=v('l');clear();save(t.id,{links:[...(t.links||[]),{id:uid(),url:u,label:l,type:v('ty')||'other'}]},'Shelved a '+(v('ty')||'link')+(l?': '+l:''))}
   if(a==='addlog'&&v('m')){const m=v('m');clear();save(t.id,{},m)}
 });
-document.addEventListener('input',e=>{const el=e.target;if(el.id==='n-title'){const c=document.querySelector('.cvpick .book');if(c)c.innerHTML=coverOf({id:'~new',title:el.value||'Your title',shelf:document.getElementById('n-shelf')?.value||'other',created:Date.now(),cv:{kind:CK[S.ncv]}},order().length+1);return}if(el.dataset.pk==='op'){const s=scrapEl(S.sel);if(s)s.style.opacity=el.value/100}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset.pk==='op'){const s=scrapEl(S.sel);if(s)s.style.opacity=el.value/100}});
 document.addEventListener('change',e=>{
   const el=e.target,t=S.topics[S.open];
   if(el.dataset.act==='upload'){upload([...el.files]);el.value='';return}
@@ -1651,6 +1805,7 @@ buildTextures().catch(()=>{});
   if(user){try{const c=await user.can('data.write');S.canWrite=c!==false}catch(e){}}
   try{localKit=await makeLocal()}catch(e){localKit=null}
   if(DESK&&localKit){try{setKey(await localKit.db.meta.get('openai'))}catch(e){}}
+  if(localKit){try{HAND=await localKit.db.meta.get('hand')||null;if(!(await localKit.db.meta.get('welcomed')))S.welcome=true}catch(e){}}
   S.assets=assets||localKit?.assets||null;
   const startLocal=async why=>{
     if(!localKit){S.err='This browser is blocking storage, so the book can’t open here. Try the Claude desktop app or another browser.';render();return}
