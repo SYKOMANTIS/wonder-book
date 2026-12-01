@@ -742,20 +742,20 @@ function coverOf(t,num){
 const INTER=[
  [['find-rose',104,96,-4]],
  [['tape-cream',112,132,-13],['eph-stamp',66,402,6]],
- [['eph-pass',214,438,-3]],
+ [['eph-pass',190,250,-86]],
  [['find-eucalyptus',118,236,5]],
  [['eph-ticket',118,104,8],['tape-clear',104,486,3]],
  [['find-pansy',128,318,-6]],
- [['eph-feather',204,150,-10]],
+ [['eph-feather',170,210,-64]],
  [['find-grass',104,330,4],['tape-pink',92,84,-21]],
- [['find-fernleaf',168,108,3]],
+ [['find-fernleaf',138,112,3]],
  [['eph-stamp',62,262,-4]],
  [['scrap-flowers',92,206,3]],
- [['tape-smiley',170,470,-5]]];
+ [['tape-smiley',150,300,-78]]];
 const JY=[90];
 function wallObjs(k,delay){
-  const set=INTER[k%INTER.length],w=Math.max(...set.map(o=>o[1]))+((k*23)%26)+22;
-  return `<div class="wcol" style="width:${w}px">${set.map(([n,sz,y,r],j)=>`<img class="wobj" src="tex/${n}.webp" alt="" style="width:${sz}px;top:${y}px;left:${((k*29+j*41)%Math.max(1,w-sz))}px;--r:${r}deg;animation-delay:${delay+j*90}ms">`).join('')}</div>`;
+  const set=INTER[k%INTER.length],w=168;
+  return `<div class="wcol" style="width:${w}px">${set.map(([n,sz,y,r],j)=>`<img class="wobj" src="tex/${n}.webp" alt="" style="width:${sz}px;top:${y}px;left:${Math.round((w-sz)/2+((k*29+j*41)%25)-12)}px;--r:${r}deg;animation-delay:${delay+j*90}ms">`).join('')}</div>`;
 }
 function contents(){
   const all=order(),W=S.canWrite,items=shelfItems();
@@ -768,7 +768,6 @@ function contents(){
     h+=`<div class="wcol wj" style="width:332px"><button class="book ${r?'':'blank'}" style="top:${y}px" data-act="${r?'open':'new'}" data-k="${i%CK.length}" data-id="${esc(t.id)}" aria-label="${r?esc(r.title):'Blank journal'}">${coverOf(r||null,i+1)}</button>
       <div class="cap" style="top:${y+418}px"><b>No. ${String(i+1).padStart(2,'0')}</b>${r?esc(r.title):'Blank'}<small>${r?`${plural(pageCount(r),'page')} — ${esc(STEPS[r.status||0][0])} — ${new Date(r.created||Date.now()).getFullYear()}`:'Click to begin'}</small>
       ${r&&W?(S.confirmDel&&S.fid===t.id?`<span class="capb">Throw it away for good? <button data-act="shelfdelyes">Yes</button><button data-act="delcancel">Keep</button></span>`:`<span class="capb"><button data-act="open" data-id="${esc(t.id)}">Open</button><button data-act="covedit" data-id="${esc(t.id)}">Cover</button><button data-act="shelfdel" data-id="${esc(t.id)}">Remove</button></span>`):''}</div></div>`;
-    if(i%2===1)h+=wallObjs(k++,i*120+60);
   });
   h+=wallObjs(k++,0)+`<div class="wcol" style="width:18vw"></div>`;
   const pick=(k2,v,cur,l)=>`<button class="btn small ${cur===v?'on':''}" data-act="cv" data-k="${k2}" data-v="${v}">${l}</button>`;

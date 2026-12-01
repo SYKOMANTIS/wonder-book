@@ -1,4 +1,4 @@
-// Wonder Book desktop shell. It shows the app from a local copy and, on every launch,
+// Scrappy desktop shell. It shows the app from a local copy and, on every launch,
 // checks the GitHub repository for a newer copy, verifies it, and switches to it.
 const {app, BrowserWindow, shell, protocol, net} = require('electron');
 const path = require('path');
@@ -7,7 +7,9 @@ const crypto = require('crypto');
 const {pathToFileURL} = require('url');
 
 const UPDATE_URL = process.env.WB_UPDATE_URL || 'https://raw.githubusercontent.com/SYKOMANTIS/wonder-book/main/app/';
-app.setName('Wonder Book');
+app.setName('Scrappy');
+// Journals stay where earlier versions kept them, so renaming the app loses nothing.
+app.setPath('userData', process.env.WB_USERDATA || path.join(app.getPath('appData'), 'Wonder Book'));
 protocol.registerSchemesAsPrivileged([{scheme: 'app', privileges: {standard: true, secure: true, supportFetchAPI: true, stream: true}}]);
 
 const BUNDLED = path.join(__dirname, 'app');
@@ -54,7 +56,7 @@ async function checkForUpdate() {
   if (Date.now() - started < 20000 && win && !win.isDestroyed()) { activeDir = dest; win.webContents.reload(); }
 }
 function create() {
-  win = new BrowserWindow({width: 1440, height: 960, minWidth: 900, minHeight: 640, title: 'Wonder Book', backgroundColor: '#cdc6b8',
+  win = new BrowserWindow({width: 1440, height: 960, minWidth: 900, minHeight: 640, title: 'Scrappy', backgroundColor: '#c6c7cb',
     icon: path.join(__dirname, 'icon.png'), webPreferences: {contextIsolation: true, sandbox: true}});
   win.setMenuBarVisibility(false);
   win.loadURL('app://wonder/index.html');

@@ -21,7 +21,7 @@ Only changes to `desktop/` need a new download of the app itself.
 ```bash
 python3 tools/build.py
 rm -rf desktop/app && cp -r app desktop/app
-npx @electron/packager desktop "Wonder Book" --platform=darwin --arch=arm64 --icon=desktop/icon.icns --electron-version=33.2.1 --out=dist
+npx @electron/packager desktop "Scrappy" --platform=darwin --arch=arm64 --icon=desktop/icon.icns --electron-version=33.2.1 --out=dist
 ```
 
 A person's pages, notes and images are stored on their own computer and never in this repository.
